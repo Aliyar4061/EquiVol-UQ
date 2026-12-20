@@ -82,13 +82,28 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 
 ### Executable Notebooks (Colab, Kaggle & Jupyter Ready)
 
-| Pipeline Stage | Notebook | Scope & Experiments Covered |
-|---|---|---|
-| **Internal — Intraoral RGB** | `Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb` | 3-stage dedup (9,065 imgs), Stage-1 YOLO11s/YOLOv8s (3 seeds), 6 baselines, 14 ablations, anisotropy, size tertiles, CRC/RCPS/Mondrian, 4 synthetic RGB corruptions, t-SNE, cluster tests |
-| **Internal — Panoramic X-Ray** | `DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb` | 3-stage dedup (705 scans), Stage-1 YOLO11s/YOLOv8s (3 seeds), 6 baselines, 14 ablations, anisotropy, size tertiles, CRC/RCPS/Mondrian, 4 radiographic corruptions, t-SNE, cluster tests |
-| **CP-OD & Clinical Triage** | `EquiVol_OptionB_CPOD_Triage_Outputs.ipynb` | Zero-retrain post-hoc audit on both modalities: Bonferroni (α/4) vs. Joint L∞, Outer-Box IoU, Interval Score, Recov.@τ, multi-α ∈ {0.05..0.20} sweep, two-axis deferral, Two-Step RAPS |
-| **External Validation** | `EquiVol_OptionC_External_Validation_Outputs.ipynb` | 3-stage cross-dataset deduplication, zero-shot external evaluation on Singh (N=1,021) and Loki (N=407), real-domain PAQ-OOD shift audit, external deferral, and 100-image scalar recalibration |
-| **Publication Figures & Tables** | `Final Code for high quality images and tables.ipynb` | Reproduces camera-ready 300-DPI figures (Figure_2–Figure_9, Figs. S1–S10) and formatted LaTeX tables directly from archived JSON outputs |
+> 💡 **Tip:** Click the **Open in Colab** or **Open in Kaggle** badge to launch the notebook directly in the cloud — no local setup required.
+
+| Pipeline Stage | Notebook | Colab | Kaggle |
+|---|---|---|---|
+| **Internal — Intraoral RGB** | `Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb) |
+| **Internal — Panoramic X-Ray** | `DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb) |
+| **CP-OD & Clinical Triage** | `EquiVol_OptionB_CPOD_Triage_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionB_CPOD_Triage_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionB_CPOD_Triage_Outputs.ipynb) |
+| **External Validation** | `EquiVol_OptionC_External_Validation_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionC_External_Validation_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionC_External_Validation_Outputs.ipynb) |
+| **Publication Figures & Tables** | `Final Code for high quality images and tables.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/Final%20Code%20for%20high%20quality%20images%20and%20tables.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/Final%20Code%20for%20high%20quality%20images%20and%20tables.ipynb) |
+
+<details>
+<summary><b>📋 Detailed Scope & Experiments Covered (click to expand)</b></summary>
+
+| Pipeline Stage | Scope & Experiments Covered |
+|---|---|
+| **Internal — Intraoral RGB** | 3-stage dedup (9,065 imgs), Stage-1 YOLO11s/YOLOv8s (3 seeds), 6 baselines, 14 ablations, anisotropy, size tertiles, CRC/RCPS/Mondrian, 4 synthetic RGB corruptions, t-SNE, cluster tests |
+| **Internal — Panoramic X-Ray** | 3-stage dedup (705 scans), Stage-1 YOLO11s/YOLOv8s (3 seeds), 6 baselines, 14 ablations, anisotropy, size tertiles, CRC/RCPS/Mondrian, 4 radiographic corruptions, t-SNE, cluster tests |
+| **CP-OD & Clinical Triage** | Zero-retrain post-hoc audit on both modalities: Bonferroni (α/4) vs. Joint L∞, Outer-Box IoU, Interval Score, Recov.@τ, multi-α ∈ {0.05..0.20} sweep, two-axis deferral, Two-Step RAPS |
+| **External Validation** | 3-stage cross-dataset deduplication, zero-shot external evaluation on Singh (N=1,021) and Loki (N=407), real-domain PAQ-OOD shift audit, external deferral, and 100-image scalar recalibration |
+| **Publication Figures & Tables** | Reproduces camera-ready 300-DPI figures (Figure_2–Figure_9, Figs. S1–S10) and formatted LaTeX tables directly from archived JSON outputs |
+
+</details>
 
 ### Archived JSON Results, Split Manifests & Configuration Files
 
@@ -180,7 +195,7 @@ Both modalities execute the exact same locked EquiVol-UQ (v4.1) architecture and
 
 ### Option 1: Run Directly in Kaggle or Google Colab (Recommended)
 
-1. Open any notebook from the Repository Contents table above in Colab or import it into Kaggle with a **T4 GPU** accelerator enabled.
+1. Click any **Open in Colab** or **Open in Kaggle** badge in the Repository Contents table above — or import the `.ipynb` into Kaggle with a **T4 GPU** accelerator enabled.
 2. Install dependencies and clone the repository:
 
 ```bash
@@ -241,3 +256,5 @@ This repository is released under the **MIT License**. All four underlying publi
 <p align="center">
   <b>⭐ If you find this work useful, please consider starring the repository! ⭐</b>
 </p>
+
+--- 
