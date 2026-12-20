@@ -1,0 +1,981 @@
+{
+  "dataset": "DENTEX 2023",
+  "dataset_tag": "dentex",
+  "imgsz": 1024,
+  "num_classes": 4,
+  "runtime_sec": 101.6,
+  "exp_b1_bonferroni_vs_joint": {
+    "Unscaled Bonferroni": {
+      "q_used": [
+        9.986,
+        16.4655,
+        13.4329,
+        21.7591
+      ],
+      "cov_1s": 0.9158,
+      "area_1s": 12183.2,
+      "outer_iou_1s_pct": 51.68,
+      "int_score_1s": 165.78,
+      "int_score_boxalpha_1s": 133.91,
+      "recovery_rates_1s_pct": {
+        "0.60": 0.0,
+        "0.70": 45.45,
+        "0.80": 70.27,
+        "0.90": 89.57
+      },
+      "cov_100x": 0.9208,
+      "area_100x": 12260.6,
+      "area_100x_sd": 458.9,
+      "outer_iou_100x_pct": 52.14,
+      "outer_iou_100x_sd": 1.76,
+      "int_score_100x": 161.18,
+      "int_score_100x_sd": 5.96
+    },
+    "Size-Prop. Bonferroni": {
+      "q_used": [
+        0.1475,
+        0.1807,
+        0.1878,
+        0.2181
+      ],
+      "cov_1s": 0.9053,
+      "area_1s": 12091.8,
+      "outer_iou_1s_pct": 53.35,
+      "int_score_1s": 168.85,
+      "int_score_boxalpha_1s": 133.86,
+      "recovery_rates_1s_pct": {
+        "0.60": 0.0,
+        "0.70": 31.82,
+        "0.80": 63.51,
+        "0.90": 88.26
+      },
+      "cov_100x": 0.9193,
+      "area_100x": 12524.0,
+      "area_100x_sd": 588.9,
+      "outer_iou_100x_pct": 52.32,
+      "outer_iou_100x_sd": 2.01,
+      "int_score_100x": 163.61,
+      "int_score_100x_sd": 5.65
+    },
+    "DFL-TF Bonferroni": {
+      "q_used": [
+        1.7478,
+        3.1506,
+        2.2533,
+        2.7706
+      ],
+      "cov_1s": 0.9158,
+      "area_1s": 12384.6,
+      "outer_iou_1s_pct": 52.28,
+      "int_score_1s": 150.81,
+      "int_score_boxalpha_1s": 131.15,
+      "recovery_rates_1s_pct": {
+        "0.60": 0.0,
+        "0.70": 31.82,
+        "0.80": 70.27,
+        "0.90": 89.57
+      },
+      "cov_100x": 0.919,
+      "area_100x": 12479.7,
+      "area_100x_sd": 399.4,
+      "outer_iou_100x_pct": 52.53,
+      "outer_iou_100x_sd": 1.43,
+      "int_score_100x": 150.61,
+      "int_score_100x_sd": 4.62
+    },
+    "EquiVol Bonferroni": {
+      "q_used": [
+        3.5575,
+        3.7244,
+        4.758,
+        4.4622
+      ],
+      "cov_1s": 0.9088,
+      "area_1s": 11318.1,
+      "outer_iou_1s_pct": 56.09,
+      "int_score_1s": 139.05,
+      "int_score_boxalpha_1s": 114.88,
+      "recovery_rates_1s_pct": {
+        "0.60": 25.0,
+        "0.70": 45.45,
+        "0.80": 68.06,
+        "0.90": 88.55
+      },
+      "cov_100x": 0.9182,
+      "area_100x": 11563.8,
+      "area_100x_sd": 413.9,
+      "outer_iou_100x_pct": 55.68,
+      "outer_iou_100x_sd": 1.7,
+      "int_score_100x": 140.21,
+      "int_score_100x_sd": 5.93
+    },
+    "Size-Prop. Joint": {
+      "q_used": [
+        0.1697,
+        0.1697,
+        0.1697,
+        0.1697
+      ],
+      "cov_1s": 0.8947,
+      "area_1s": 11614.0,
+      "outer_iou_1s_pct": 55.42,
+      "int_score_1s": 166.16,
+      "int_score_boxalpha_1s": 124.9,
+      "recovery_rates_1s_pct": {
+        "0.60": 0.0,
+        "0.70": 27.27,
+        "0.80": 59.46,
+        "0.90": 86.96
+      },
+      "cov_100x": 0.9007,
+      "area_100x": 11867.7,
+      "area_100x_sd": 527.7,
+      "outer_iou_100x_pct": 55.04,
+      "outer_iou_100x_sd": 1.95,
+      "int_score_100x": 161.86,
+      "int_score_100x_sd": 8.24
+    },
+    "DFL-TF Joint": {
+      "q_used": [
+        2.2394,
+        2.2394,
+        2.2394,
+        2.2394
+      ],
+      "cov_1s": 0.8772,
+      "area_1s": 11915.8,
+      "outer_iou_1s_pct": 53.98,
+      "int_score_1s": 166.97,
+      "int_score_boxalpha_1s": 125.6,
+      "recovery_rates_1s_pct": {
+        "0.60": 0.0,
+        "0.70": 18.18,
+        "0.80": 55.41,
+        "0.90": 84.78
+      },
+      "cov_100x": 0.9029,
+      "area_100x": 12542.9,
+      "area_100x_sd": 538.2,
+      "outer_iou_100x_pct": 52.22,
+      "outer_iou_100x_sd": 2.15,
+      "int_score_100x": 160.04,
+      "int_score_100x_sd": 7.24
+    },
+    "EquiVol-UQ Joint (Ours)": {
+      "q_used": [
+        3.6964,
+        3.6964,
+        3.6964,
+        3.6964
+      ],
+      "cov_1s": 0.8737,
+      "area_1s": 10758.7,
+      "outer_iou_1s_pct": 58.91,
+      "int_score_1s": 136.26,
+      "int_score_boxalpha_1s": 106.18,
+      "recovery_rates_1s_pct": {
+        "0.60": 25.0,
+        "0.70": 40.91,
+        "0.80": 59.72,
+        "0.90": 84.14
+      },
+      "cov_100x": 0.9026,
+      "area_100x": 11099.9,
+      "area_100x_sd": 331.7,
+      "outer_iou_100x_pct": 57.92,
+      "outer_iou_100x_sd": 1.51,
+      "int_score_100x": 137.42,
+      "int_score_100x_sd": 7.32
+    }
+  },
+  "exp_b1_perm_tests": {
+    "vs_EquiVol_Bonf_outer_iou": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "gain": 2.826,
+      "p_value": 0.0001999600079984003
+    },
+    "vs_Unscaled_Bonf_outer_iou": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "gain": 7.236,
+      "p_value": 0.0001999600079984003
+    },
+    "vs_Size_Bonf_outer_iou": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "gain": 5.561,
+      "p_value": 0.0001999600079984003
+    },
+    "vs_EquiVol_Bonf_int_score": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "gain": 2.793,
+      "p_value": 0.32693461307738453
+    },
+    "vs_Unscaled_Bonf_int_score": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "gain": 29.517,
+      "p_value": 0.0001999600079984003
+    },
+    "vs_Size_Joint_outer_iou": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "gain": 3.491,
+      "p_value": 0.0001999600079984003
+    }
+  },
+  "exp_b2_multi_alpha": {
+    "0.05": {
+      "Unscaled Bonferroni": {
+        "q_used": [
+          14.8631,
+          26.8834,
+          24.0774,
+          27.2266
+        ],
+        "cov_1s": 0.9754,
+        "area_1s": 15960.7,
+        "outer_iou_1s_pct": 39.51,
+        "int_score_1s": 203.01,
+        "int_score_boxalpha_1s": 190.33,
+        "recovery_rates_1s_pct": {
+          "0.60": 66.67,
+          "0.70": 72.73,
+          "0.80": 90.54,
+          "0.90": 96.96
+        },
+        "cov_100x": 0.9704,
+        "area_100x": 15151.9,
+        "area_100x_sd": 773.3,
+        "outer_iou_100x_pct": 42.25,
+        "outer_iou_100x_sd": 2.11,
+        "int_score_100x": 202.19,
+        "int_score_100x_sd": 6.63
+      },
+      "Size-Prop. Joint": {
+        "q_used": [
+          0.223,
+          0.223,
+          0.223,
+          0.223
+        ],
+        "cov_1s": 0.9333,
+        "area_1s": 13537.6,
+        "outer_iou_1s_pct": 47.89,
+        "int_score_1s": 199.55,
+        "int_score_boxalpha_1s": 159.45,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 36.36,
+          "0.80": 74.32,
+          "0.90": 91.74
+        },
+        "cov_100x": 0.9522,
+        "area_100x": 14031.9,
+        "area_100x_sd": 616.6,
+        "outer_iou_100x_pct": 46.84,
+        "outer_iou_100x_sd": 1.76,
+        "int_score_100x": 192.56,
+        "int_score_100x_sd": 9.8
+      },
+      "EquiVol Bonferroni": {
+        "q_used": [
+          4.9017,
+          5.7411,
+          6.0996,
+          8.9591
+        ],
+        "cov_1s": 0.9825,
+        "area_1s": 14565.0,
+        "outer_iou_1s_pct": 43.81,
+        "int_score_1s": 183.04,
+        "int_score_boxalpha_1s": 173.67,
+        "recovery_rates_1s_pct": {
+          "0.60": 100.0,
+          "0.70": 90.91,
+          "0.80": 93.06,
+          "0.90": 97.8
+        },
+        "cov_100x": 0.9685,
+        "area_100x": 13552.6,
+        "area_100x_sd": 770.8,
+        "outer_iou_100x_pct": 47.71,
+        "outer_iou_100x_sd": 2.53,
+        "int_score_100x": 171.91,
+        "int_score_100x_sd": 8.2
+      },
+      "EquiVol-UQ Joint (Ours)": {
+        "q_used": [
+          4.876,
+          4.876,
+          4.876,
+          4.876
+        ],
+        "cov_1s": 0.9579,
+        "area_1s": 12359.6,
+        "outer_iou_1s_pct": 51.51,
+        "int_score_1s": 152.9,
+        "int_score_boxalpha_1s": 133.35,
+        "recovery_rates_1s_pct": {
+          "0.60": 50.0,
+          "0.70": 68.18,
+          "0.80": 83.33,
+          "0.90": 94.71
+        },
+        "cov_100x": 0.953,
+        "area_100x": 12382.6,
+        "area_100x_sd": 378.1,
+        "outer_iou_100x_pct": 52.07,
+        "outer_iou_100x_sd": 1.31,
+        "int_score_100x": 159.72,
+        "int_score_100x_sd": 9.95
+      }
+    },
+    "0.10": {
+      "Unscaled Bonferroni": {
+        "q_used": [
+          9.986,
+          16.4655,
+          13.4329,
+          21.7591
+        ],
+        "cov_1s": 0.9158,
+        "area_1s": 12183.2,
+        "outer_iou_1s_pct": 51.68,
+        "int_score_1s": 165.78,
+        "int_score_boxalpha_1s": 133.91,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 45.45,
+          "0.80": 70.27,
+          "0.90": 89.57
+        },
+        "cov_100x": 0.9208,
+        "area_100x": 12260.6,
+        "area_100x_sd": 458.9,
+        "outer_iou_100x_pct": 52.14,
+        "outer_iou_100x_sd": 1.76,
+        "int_score_100x": 161.18,
+        "int_score_100x_sd": 5.96
+      },
+      "Size-Prop. Joint": {
+        "q_used": [
+          0.1697,
+          0.1697,
+          0.1697,
+          0.1697
+        ],
+        "cov_1s": 0.8947,
+        "area_1s": 11614.0,
+        "outer_iou_1s_pct": 55.42,
+        "int_score_1s": 166.16,
+        "int_score_boxalpha_1s": 124.9,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 27.27,
+          "0.80": 59.46,
+          "0.90": 86.96
+        },
+        "cov_100x": 0.9007,
+        "area_100x": 11867.7,
+        "area_100x_sd": 527.7,
+        "outer_iou_100x_pct": 55.04,
+        "outer_iou_100x_sd": 1.95,
+        "int_score_100x": 161.86,
+        "int_score_100x_sd": 8.24
+      },
+      "EquiVol Bonferroni": {
+        "q_used": [
+          3.5575,
+          3.7244,
+          4.758,
+          4.4622
+        ],
+        "cov_1s": 0.9088,
+        "area_1s": 11318.1,
+        "outer_iou_1s_pct": 56.09,
+        "int_score_1s": 139.05,
+        "int_score_boxalpha_1s": 114.88,
+        "recovery_rates_1s_pct": {
+          "0.60": 25.0,
+          "0.70": 45.45,
+          "0.80": 68.06,
+          "0.90": 88.55
+        },
+        "cov_100x": 0.9182,
+        "area_100x": 11563.8,
+        "area_100x_sd": 413.9,
+        "outer_iou_100x_pct": 55.68,
+        "outer_iou_100x_sd": 1.7,
+        "int_score_100x": 140.21,
+        "int_score_100x_sd": 5.93
+      },
+      "EquiVol-UQ Joint (Ours)": {
+        "q_used": [
+          3.6964,
+          3.6964,
+          3.6964,
+          3.6964
+        ],
+        "cov_1s": 0.8737,
+        "area_1s": 10758.7,
+        "outer_iou_1s_pct": 58.91,
+        "int_score_1s": 136.26,
+        "int_score_boxalpha_1s": 106.18,
+        "recovery_rates_1s_pct": {
+          "0.60": 25.0,
+          "0.70": 40.91,
+          "0.80": 59.72,
+          "0.90": 84.14
+        },
+        "cov_100x": 0.9026,
+        "area_100x": 11099.9,
+        "area_100x_sd": 331.7,
+        "outer_iou_100x_pct": 57.92,
+        "outer_iou_100x_sd": 1.51,
+        "int_score_100x": 137.42,
+        "int_score_100x_sd": 7.32
+      }
+    },
+    "0.15": {
+      "Unscaled Bonferroni": {
+        "q_used": [
+          9.4535,
+          14.4228,
+          9.5729,
+          18.7074
+        ],
+        "cov_1s": 0.8772,
+        "area_1s": 11152.7,
+        "outer_iou_1s_pct": 56.38,
+        "int_score_1s": 143.91,
+        "int_score_boxalpha_1s": 114.21,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 31.82,
+          "0.80": 59.46,
+          "0.90": 84.78
+        },
+        "cov_100x": 0.8749,
+        "area_100x": 11179.2,
+        "area_100x_sd": 332.4,
+        "outer_iou_100x_pct": 57.06,
+        "outer_iou_100x_sd": 1.45,
+        "int_score_100x": 141.13,
+        "int_score_100x_sd": 5.37
+      },
+      "Size-Prop. Joint": {
+        "q_used": [
+          0.1335,
+          0.1335,
+          0.1335,
+          0.1335
+        ],
+        "cov_1s": 0.8035,
+        "area_1s": 10392.9,
+        "outer_iou_1s_pct": 61.37,
+        "int_score_1s": 148.98,
+        "int_score_boxalpha_1s": 102.83,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 9.09,
+          "0.80": 32.43,
+          "0.90": 75.65
+        },
+        "cov_100x": 0.8529,
+        "area_100x": 10883.1,
+        "area_100x_sd": 369.6,
+        "outer_iou_100x_pct": 59.65,
+        "outer_iou_100x_sd": 1.47,
+        "int_score_100x": 143.06,
+        "int_score_100x_sd": 7.4
+      },
+      "EquiVol Bonferroni": {
+        "q_used": [
+          3.0665,
+          2.8854,
+          3.5491,
+          3.6964
+        ],
+        "cov_1s": 0.814,
+        "area_1s": 10235.2,
+        "outer_iou_1s_pct": 61.67,
+        "int_score_1s": 129.27,
+        "int_score_boxalpha_1s": 96.39,
+        "recovery_rates_1s_pct": {
+          "0.60": 25.0,
+          "0.70": 22.73,
+          "0.80": 43.06,
+          "0.90": 76.65
+        },
+        "cov_100x": 0.8708,
+        "area_100x": 10676.7,
+        "area_100x_sd": 313.8,
+        "outer_iou_100x_pct": 60.15,
+        "outer_iou_100x_sd": 1.48,
+        "int_score_100x": 124.78,
+        "int_score_100x_sd": 5.0
+      },
+      "EquiVol-UQ Joint (Ours)": {
+        "q_used": [
+          3.2351,
+          3.2351,
+          3.2351,
+          3.2351
+        ],
+        "cov_1s": 0.8175,
+        "area_1s": 10163.2,
+        "outer_iou_1s_pct": 62.13,
+        "int_score_1s": 125.19,
+        "int_score_boxalpha_1s": 94.41,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 18.18,
+          "0.80": 38.89,
+          "0.90": 77.09
+        },
+        "cov_100x": 0.855,
+        "area_100x": 10472.1,
+        "area_100x_sd": 284.5,
+        "outer_iou_100x_pct": 61.22,
+        "outer_iou_100x_sd": 1.34,
+        "int_score_100x": 123.7,
+        "int_score_100x_sd": 6.11
+      }
+    },
+    "0.20": {
+      "Unscaled Bonferroni": {
+        "q_used": [
+          8.0288,
+          13.2332,
+          8.0235,
+          13.2543
+        ],
+        "cov_1s": 0.807,
+        "area_1s": 10217.8,
+        "outer_iou_1s_pct": 61.34,
+        "int_score_1s": 128.12,
+        "int_score_boxalpha_1s": 95.84,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 22.73,
+          "0.80": 43.24,
+          "0.90": 76.09
+        },
+        "cov_100x": 0.8293,
+        "area_100x": 10551.7,
+        "area_100x_sd": 281.5,
+        "outer_iou_100x_pct": 60.33,
+        "outer_iou_100x_sd": 1.37,
+        "int_score_100x": 128.31,
+        "int_score_100x_sd": 4.93
+      },
+      "Size-Prop. Joint": {
+        "q_used": [
+          0.1153,
+          0.1153,
+          0.1153,
+          0.1153
+        ],
+        "cov_1s": 0.7474,
+        "area_1s": 9804.3,
+        "outer_iou_1s_pct": 64.6,
+        "int_score_1s": 137.39,
+        "int_score_boxalpha_1s": 90.99,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 4.55,
+          "0.80": 24.32,
+          "0.90": 68.7
+        },
+        "cov_100x": 0.8043,
+        "area_100x": 10240.0,
+        "area_100x_sd": 336.7,
+        "outer_iou_100x_pct": 63.06,
+        "outer_iou_100x_sd": 1.35,
+        "int_score_100x": 130.74,
+        "int_score_100x_sd": 6.75
+      },
+      "EquiVol Bonferroni": {
+        "q_used": [
+          3.004,
+          2.7794,
+          3.2114,
+          3.6042
+        ],
+        "cov_1s": 0.8035,
+        "area_1s": 10045.6,
+        "outer_iou_1s_pct": 62.77,
+        "int_score_1s": 118.01,
+        "int_score_boxalpha_1s": 90.85,
+        "recovery_rates_1s_pct": {
+          "0.60": 25.0,
+          "0.70": 18.18,
+          "0.80": 40.28,
+          "0.90": 75.33
+        },
+        "cov_100x": 0.8296,
+        "area_100x": 10205.0,
+        "area_100x_sd": 249.7,
+        "outer_iou_100x_pct": 62.78,
+        "outer_iou_100x_sd": 1.2,
+        "int_score_100x": 114.69,
+        "int_score_100x_sd": 4.87
+      },
+      "EquiVol-UQ Joint (Ours)": {
+        "q_used": [
+          2.835,
+          2.835,
+          2.835,
+          2.835
+        ],
+        "cov_1s": 0.7404,
+        "area_1s": 9660.7,
+        "outer_iou_1s_pct": 65.05,
+        "int_score_1s": 118.54,
+        "int_score_boxalpha_1s": 84.94,
+        "recovery_rates_1s_pct": {
+          "0.60": 0.0,
+          "0.70": 4.55,
+          "0.80": 27.78,
+          "0.90": 67.4
+        },
+        "cov_100x": 0.8031,
+        "area_100x": 10005.2,
+        "area_100x_sd": 259.6,
+        "outer_iou_100x_pct": 63.89,
+        "outer_iou_100x_sd": 1.28,
+        "int_score_100x": 114.61,
+        "int_score_100x_sd": 5.56
+      }
+    }
+  },
+  "exp_b3_triage": {
+    "defer_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5
+    ],
+    "n_matched_tps": 285,
+    "n_clinical_alerts": 297,
+    "localization_deficit_1_minus_iou": {
+      "EquiVol-UQ (1 - E[IoU])": {
+        "risks": [
+          0.1646,
+          0.15863,
+          0.1549,
+          0.15279,
+          0.15174,
+          0.14957,
+          0.14635,
+          0.14084,
+          0.13976,
+          0.13288
+        ],
+        "aurc": 0.14796,
+        "risk_at_0": 0.1646,
+        "risk_at_20": 0.15174,
+        "rel_drop_at_20_pct": 7.81
+      },
+      "EquiVol-UQ (Rel. Scale)": {
+        "risks": [
+          0.1646,
+          0.1597,
+          0.15621,
+          0.15519,
+          0.15262,
+          0.1495,
+          0.14557,
+          0.14179,
+          0.14026,
+          0.13794
+        ],
+        "aurc": 0.14912,
+        "risk_at_0": 0.1646,
+        "risk_at_20": 0.15262,
+        "rel_drop_at_20_pct": 7.28
+      },
+      "EquiVol-UQ (1 - p_tilde)": {
+        "risks": [
+          0.1646,
+          0.16636,
+          0.16841,
+          0.17054,
+          0.16988,
+          0.1684,
+          0.16987,
+          0.17108,
+          0.17393,
+          0.17291
+        ],
+        "aurc": 0.17007,
+        "risk_at_0": 0.1646,
+        "risk_at_20": 0.16988,
+        "rel_drop_at_20_pct": -3.21
+      },
+      "Raw Score (1 - p)": {
+        "risks": [
+          0.1646,
+          0.1658,
+          0.16794,
+          0.16991,
+          0.16753,
+          0.16882,
+          0.1698,
+          0.17048,
+          0.17009,
+          0.173
+        ],
+        "aurc": 0.16907,
+        "risk_at_0": 0.1646,
+        "risk_at_20": 0.16753,
+        "rel_drop_at_20_pct": -1.78
+      },
+      "Random Deferral": {
+        "risks": [
+          0.1646,
+          0.16452,
+          0.1644,
+          0.16424,
+          0.16431,
+          0.16412,
+          0.16407,
+          0.16386,
+          0.1644,
+          0.16502
+        ],
+        "aurc": 0.16434,
+        "risk_at_0": 0.1646,
+        "risk_at_20": 0.16431,
+        "rel_drop_at_20_pct": 0.18
+      },
+      "Oracle": {
+        "risks": [
+          0.1646,
+          0.15378,
+          0.14527,
+          0.13917,
+          0.13327,
+          0.12773,
+          0.12309,
+          0.11821,
+          0.11379,
+          0.10459
+        ],
+        "aurc": 0.12981,
+        "risk_at_0": 0.1646,
+        "risk_at_20": 0.13327,
+        "rel_drop_at_20_pct": 19.04
+      }
+    },
+    "localization_edge_residual_px": {
+      "EquiVol-UQ (Abs. Scale)": {
+        "risks": [
+          3.6694,
+          3.60419,
+          3.60618,
+          3.57412,
+          3.5975,
+          3.47417,
+          3.4763,
+          3.46347,
+          3.52609,
+          3.47579
+        ],
+        "aurc": 3.53956,
+        "risk_at_0": 3.6694,
+        "risk_at_20": 3.5975,
+        "rel_drop_at_20_pct": 1.96
+      },
+      "EquiVol-UQ (1 - E[IoU])": {
+        "risks": [
+          3.6694,
+          3.57998,
+          3.52999,
+          3.50138,
+          3.51975,
+          3.50886,
+          3.44284,
+          3.35712,
+          3.35759,
+          3.24955
+        ],
+        "aurc": 3.45606,
+        "risk_at_0": 3.6694,
+        "risk_at_20": 3.51975,
+        "rel_drop_at_20_pct": 4.08
+      },
+      "Raw Score (1 - p)": {
+        "risks": [
+          3.6694,
+          3.68584,
+          3.73934,
+          3.77763,
+          3.72999,
+          3.75519,
+          3.75551,
+          3.73994,
+          3.69377,
+          3.7647
+        ],
+        "aurc": 3.73235,
+        "risk_at_0": 3.6694,
+        "risk_at_20": 3.72999,
+        "rel_drop_at_20_pct": -1.65
+      },
+      "Random Deferral": {
+        "risks": [
+          3.6694,
+          3.66664,
+          3.66252,
+          3.65957,
+          3.66272,
+          3.66276,
+          3.66349,
+          3.65925,
+          3.66765,
+          3.68364
+        ],
+        "aurc": 3.66568,
+        "risk_at_0": 3.6694,
+        "risk_at_20": 3.66272,
+        "rel_drop_at_20_pct": 0.18
+      },
+      "Oracle": {
+        "risks": [
+          3.6694,
+          3.37952,
+          3.17807,
+          3.02219,
+          2.8824,
+          2.76633,
+          2.65608,
+          2.53947,
+          2.43478,
+          2.22935
+        ],
+        "aurc": 2.81403,
+        "risk_at_0": 3.6694,
+        "risk_at_20": 2.8824,
+        "rel_drop_at_20_pct": 21.45
+      }
+    },
+    "diagnostic_fdr_alerts_ge_045": {
+      "EquiVol-UQ (1 - p_tilde)": {
+        "risks": [
+          0.37037,
+          0.35106,
+          0.32584,
+          0.31349,
+          0.30672,
+          0.30045,
+          0.28365,
+          0.25907,
+          0.25281,
+          0.20946
+        ],
+        "aurc": 0.29141,
+        "risk_at_0": 0.37037,
+        "risk_at_20": 0.30672,
+        "rel_drop_at_20_pct": 17.18
+      },
+      "Raw Score (1 - p)": {
+        "risks": [
+          0.37037,
+          0.36879,
+          0.34831,
+          0.3254,
+          0.31513,
+          0.30942,
+          0.27404,
+          0.25907,
+          0.24719,
+          0.18919
+        ],
+        "aurc": 0.29453,
+        "risk_at_0": 0.37037,
+        "risk_at_20": 0.31513,
+        "rel_drop_at_20_pct": 14.92
+      },
+      "EquiVol-UQ (1 - E[IoU])": {
+        "risks": [
+          0.37037,
+          0.36879,
+          0.37828,
+          0.38889,
+          0.39916,
+          0.41256,
+          0.41346,
+          0.41451,
+          0.4382,
+          0.4527
+        ],
+        "aurc": 0.40708,
+        "risk_at_0": 0.37037,
+        "risk_at_20": 0.39916,
+        "rel_drop_at_20_pct": -7.77
+      },
+      "Random Deferral": {
+        "risks": [
+          0.37037,
+          0.37043,
+          0.36906,
+          0.36968,
+          0.36992,
+          0.37022,
+          0.37106,
+          0.37212,
+          0.37348,
+          0.37392
+        ],
+        "aurc": 0.37118,
+        "risk_at_0": 0.37037,
+        "risk_at_20": 0.36992,
+        "rel_drop_at_20_pct": 0.12
+      },
+      "Oracle": {
+        "risks": [
+          0.37037,
+          0.33688,
+          0.29963,
+          0.25794,
+          0.21429,
+          0.16143,
+          0.10096,
+          0.03109,
+          0.0,
+          0.0
+        ],
+        "aurc": 0.15874,
+        "risk_at_0": 0.37037,
+        "risk_at_20": 0.21429,
+        "rel_drop_at_20_pct": 42.14
+      }
+    }
+  },
+  "exp_b4_two_step_raps": {
+    "alpha_class": 0.05,
+    "alpha_box": 0.1,
+    "nominal_joint_cov_bound": 0.855,
+    "n_test_localized": 324,
+    "base_classifier_acc": 0.8333,
+    "raps_class_cov": 0.9877,
+    "raps_mean_set_size": 2.781,
+    "point_mondrian_joint_cov": 0.7623,
+    "point_mondrian_area": 11835.8,
+    "point_mondrian_outer_iou_pct": 55.26,
+    "twostep_raps_joint_cov": 0.9846,
+    "twostep_raps_area": 18530.4,
+    "twostep_raps_outer_iou_pct": 34.73,
+    "area_inflation_pct": 56.56
+  }
+}
