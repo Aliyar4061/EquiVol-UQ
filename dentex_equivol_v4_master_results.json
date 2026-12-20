@@ -1,0 +1,3571 @@
+{
+  "method": "EquiVol-UQ (v4.1 Camera-Ready): Edge-Equivariant Modality-Gated Head (2.18K) + Unshackled IFT-CVaR (mu=1.00) + Pre-Backbone PAQ-OOD Gate",
+  "hardware": {
+    "python": "3.13.16",
+    "os": "Linux 6.18.55+",
+    "cpu_count": 4,
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "ultralytics": "8.3.199",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "opencv": "4.14.0"
+  },
+  "config": {
+    "imgsz": 1024,
+    "num_classes": 4,
+    "epochs": 100,
+    "patience": 25,
+    "batch_size": 8,
+    "workers": 2,
+    "yolo11_seeds": [
+      42,
+      102,
+      202
+    ],
+    "yolov8_seeds": [
+      42,
+      102,
+      202
+    ],
+    "skip_train_if_exists": true,
+    "e2e_epochs": 20,
+    "e2e_lr": 4e-05,
+    "e2e_laplace_weight": 0.05,
+    "conf_thresh": 0.05,
+    "nms_iou": 0.55,
+    "max_det": 100,
+    "cuvv_iou": 0.5,
+    "cuvv_eta": 0.35,
+    "cuvv_gamma": 0.35,
+    "equi_d_stream": 12,
+    "equi_dropout": 0.1,
+    "equi_epochs": 180,
+    "equi_patience": 40,
+    "equi_lr": 0.0025,
+    "equi_wd": 0.002,
+    "log_min": -1.5,
+    "log_max": 5.0,
+    "floor_max_px": 3.0,
+    "ift_mu_vol": 1.0,
+    "nll_anchor_w": 1.0,
+    "ift_tau_sm": 8.0,
+    "vocs_beta": 0.0,
+    "mu_sensitivity_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "paq_fit_conf_min": 0.25,
+    "paq_clean_q": 0.95,
+    "paq_kappa": 0.35,
+    "paq_apply_to_calibrator": false,
+    "v2_epochs": 140,
+    "v2_patience": 25,
+    "v2_batch_size": 64,
+    "v2_lr": 0.0015,
+    "v2_wd": 0.001,
+    "sigma0_grid": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "mc_samples": 64,
+    "reg_cont": 0.001,
+    "reg_cls": 0.01,
+    "alpha_box": 0.1,
+    "mondrian_min_n": 25,
+    "delta_rcps": 0.05,
+    "fnr_headroom": 0.01,
+    "lambda_max": 0.7,
+    "lambda_grid_points": 701,
+    "n_resplits": 100,
+    "split_cal_fit_frac": 0.35,
+    "phash_max_hamming": 4,
+    "emb_max_cosine": 0.95,
+    "n_permutations": 5000,
+    "n_bootstrap": 1000,
+    "map_delta_n_boot": 300,
+    "ece_bins": 15,
+    "latency_warmup": 15,
+    "latency_iters": 60
+  },
+  "audit_report": {
+    "total_unique_images": 705,
+    "total_instances": 3529,
+    "md5_duplicates_removed": 0,
+    "num_clusters": 705,
+    "cohort_median_centered_cosine": -0.0327,
+    "max_cross_split_centered_cosine": 0.8806,
+    "splits": {
+      "train": {
+        "images": 381,
+        "clusters": 381,
+        "instances": 1907,
+        "per_class": {
+          "Impacted": 326,
+          "Caries": 1184,
+          "Periapical Lesion": 85,
+          "Deep Caries": 312
+        },
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0
+      },
+      "val_select": {
+        "images": 63,
+        "clusters": 63,
+        "instances": 318,
+        "per_class": {
+          "Impacted": 54,
+          "Caries": 198,
+          "Periapical Lesion": 14,
+          "Deep Caries": 52
+        },
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0
+      },
+      "unc_train": {
+        "images": 77,
+        "clusters": 77,
+        "instances": 388,
+        "per_class": {
+          "Impacted": 67,
+          "Caries": 240,
+          "Periapical Lesion": 17,
+          "Deep Caries": 64
+        },
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0
+      },
+      "cal": {
+        "images": 92,
+        "clusters": 92,
+        "instances": 459,
+        "per_class": {
+          "Impacted": 79,
+          "Caries": 284,
+          "Periapical Lesion": 21,
+          "Deep Caries": 75
+        },
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0
+      },
+      "test": {
+        "images": 92,
+        "clusters": 92,
+        "instances": 457,
+        "per_class": {
+          "Impacted": 78,
+          "Caries": 283,
+          "Periapical Lesion": 21,
+          "Deep Caries": 75
+        },
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0
+      }
+    },
+    "pairwise": {
+      "train_vs_val_select": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8631
+      },
+      "train_vs_unc_train": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.868
+      },
+      "train_vs_cal": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8806
+      },
+      "train_vs_test": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8779
+      },
+      "val_select_vs_unc_train": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8704
+      },
+      "val_select_vs_cal": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8427
+      },
+      "val_select_vs_test": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8691
+      },
+      "unc_train_vs_cal": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8558
+      },
+      "unc_train_vs_test": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8211
+      },
+      "cal_vs_test": {
+        "md5_leaks": 0,
+        "phash_leaks": 0,
+        "emb_leaks": 0,
+        "max_centered_cosine": 0.8729
+      }
+    }
+  },
+  "equivol_head_info": {
+    "head_params": 2180,
+    "paq_gate_params": 20,
+    "calibrator_params": 11,
+    "total_extra_params": 2211,
+    "mu_vol": 1.0,
+    "vocs_beta": 0.0,
+    "learned_floor_px": 0.895,
+    "best_epoch": 34,
+    "stream_gates": {
+      "DFL": 0.354,
+      "RoI": 0.29,
+      "Geo": 0.356
+    },
+    "n_train_pairs": 190,
+    "n_val_pairs": 50,
+    "best_val_iso90_area": 10612.76,
+    "base_gpu_ms": 29.54,
+    "equivol_full_ms": 40.83,
+    "true_overhead_ms": 11.3
+  },
+  "main_comparison": {
+    "Base YOLO11s": {
+      "mAP50": 0.46758679490696975,
+      "mAP50_95": 0.29675382643174764,
+      "per_class_AP50": {
+        "Impacted": 0.8657490124581492,
+        "Caries": 0.33485775985172533,
+        "Periapical Lesion": 0.30158778574240325,
+        "Deep Caries": 0.3681526215756013
+      },
+      "uD_ECE": 0.09244725963999999,
+      "MD_ECE": 0.1432938510645952,
+      "uBrier": 0.20272808356528405,
+      "q_global": 0.16970625519752502,
+      "q_class": {
+        "0": 0.2024824470281601,
+        "1": 0.15376408398151398,
+        "2": 0.16970625519752502,
+        "3": 0.2912367582321167
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9054054054054054,
+        "1": 0.9036144578313253,
+        "2": 1.0,
+        "3": 0.9722222222222222
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8947368421052632,
+      "mondrian_cov": 0.9157894736842105,
+      "iso90_area": 11614.001045318897,
+      "rel_area": 1.7940258680854775,
+      "r100_iso90_area": 11867.690037618175,
+      "r100_iso90_area_sd": 527.6838637214521,
+      "r100_iso90_cov": 0.9006713541100511,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9072,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8378,
+          0.9588
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7454,
+          0.918
+        ],
+        "Large": 0.9307,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8788,
+          0.9718
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8898,
+        "Small_sd": 0.033,
+        "Small_p95": [
+          0.8243,
+          0.9468
+        ],
+        "Medium_mean": 0.877,
+        "Medium_sd": 0.0389,
+        "Medium_p95": [
+          0.7979,
+          0.9352
+        ],
+        "Large_mean": 0.9318,
+        "Large_sd": 0.0266,
+        "Large_p95": [
+          0.8805,
+          0.9797
+        ]
+      },
+      "spearman_rho": 0.06510121719897397,
+      "edge_nll": 4.40239848945843,
+      "mean_pred_sigma_tp": 81.87001423082853,
+      "latency_ms": 29.538206000012224,
+      "extra_params": 0
+    },
+    "Box-TS": {
+      "mAP50": 0.46758679490696975,
+      "mAP50_95": 0.29675382643174764,
+      "per_class_AP50": {
+        "Impacted": 0.8657490124581492,
+        "Caries": 0.33485775985172533,
+        "Periapical Lesion": 0.30158778574240325,
+        "Deep Caries": 0.3681526215756013
+      },
+      "uD_ECE": 0.06602139687486762,
+      "MD_ECE": 0.13699812093574737,
+      "uBrier": 0.198123260990166,
+      "q_global": 0.16970625519752502,
+      "q_class": {
+        "0": 0.2024824470281601,
+        "1": 0.15376408398151398,
+        "2": 0.16970625519752502,
+        "3": 0.2912367582321167
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9054054054054054,
+        "1": 0.9036144578313253,
+        "2": 1.0,
+        "3": 0.9722222222222222
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8947368421052632,
+      "mondrian_cov": 0.9157894736842105,
+      "iso90_area": 11614.001045318897,
+      "rel_area": 1.7940258680854775,
+      "r100_iso90_area": 11867.690037618175,
+      "r100_iso90_area_sd": 527.6838637214521,
+      "r100_iso90_cov": 0.9006713541100511,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9072,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8378,
+          0.9588
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7454,
+          0.918
+        ],
+        "Large": 0.9307,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8788,
+          0.9718
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8898,
+        "Small_sd": 0.033,
+        "Small_p95": [
+          0.8243,
+          0.9468
+        ],
+        "Medium_mean": 0.877,
+        "Medium_sd": 0.0389,
+        "Medium_p95": [
+          0.7979,
+          0.9352
+        ],
+        "Large_mean": 0.9318,
+        "Large_sd": 0.0266,
+        "Large_p95": [
+          0.8805,
+          0.9797
+        ]
+      },
+      "spearman_rho": 0.06510121719897397,
+      "edge_nll": 4.40239848945843,
+      "mean_pred_sigma_tp": 81.87001423082853,
+      "latency_ms": 29.538206000012224,
+      "extra_params": 5
+    },
+    "DFL-TF": {
+      "mAP50": 0.46758679490696975,
+      "mAP50_95": 0.29675382643174764,
+      "per_class_AP50": {
+        "Impacted": 0.8657490124581492,
+        "Caries": 0.33485775985172533,
+        "Periapical Lesion": 0.30158778574240325,
+        "Deep Caries": 0.3681526215756013
+      },
+      "uD_ECE": 0.09244725963999999,
+      "MD_ECE": 0.1432938510645952,
+      "uBrier": 0.20272808356528405,
+      "q_global": 2.239370822906494,
+      "q_class": {
+        "0": 3.1506407260894775,
+        "1": 1.7949516773223877,
+        "2": 2.239370822906494,
+        "3": 3.8817477226257324
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.8918918918918919,
+        "1": 0.8614457831325302,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8771929824561403,
+      "mondrian_cov": 0.8912280701754386,
+      "iso90_area": 11915.783220053429,
+      "rel_area": 1.873974233060843,
+      "r100_iso90_area": 12542.937007847517,
+      "r100_iso90_area_sd": 538.2282613812223,
+      "r100_iso90_cov": 0.9028900703913441,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8557,
+        "Small_n": 97,
+        "Small_ci": [
+          0.7712,
+          0.9241
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7463,
+          0.9236
+        ],
+        "Large": 0.9307,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8834,
+          0.9745
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8916,
+        "Small_sd": 0.0339,
+        "Small_p95": [
+          0.8343,
+          0.9554
+        ],
+        "Medium_mean": 0.8667,
+        "Medium_sd": 0.0506,
+        "Medium_p95": [
+          0.7448,
+          0.9601
+        ],
+        "Large_mean": 0.9459,
+        "Large_sd": 0.0226,
+        "Large_p95": [
+          0.8939,
+          0.9841
+        ]
+      },
+      "spearman_rho": 0.02065390134036467,
+      "edge_nll": 2.4183420237694984,
+      "mean_pred_sigma_tp": 6.240784424438811,
+      "latency_ms": 29.538206000012224,
+      "extra_params": 0
+    },
+    "E2E-Laplace": {
+      "mAP50": 0.48529908504323727,
+      "mAP50_95": 0.30587452328060427,
+      "per_class_AP50": {
+        "Impacted": 0.8273507495928971,
+        "Caries": 0.3554905034685657,
+        "Periapical Lesion": 0.38531353135313534,
+        "Deep Caries": 0.3730415557583511
+      },
+      "uD_ECE": 0.13840985815782086,
+      "MD_ECE": 0.15741413997676396,
+      "uBrier": 0.22854109272903655,
+      "q_global": 2.288527727127075,
+      "q_class": {
+        "0": 3.4270734786987305,
+        "1": 1.9379552602767944,
+        "2": 2.288527727127075,
+        "3": 3.5098071098327637
+      },
+      "class_cal_counts": {
+        "0": 74,
+        "1": 178,
+        "2": 8,
+        "3": 37
+      },
+      "class_test_counts": {
+        "0": 70,
+        "1": 176,
+        "2": 10,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9142857142857143,
+        "1": 0.8863636363636364,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 292,
+      "iso90_cov": 0.8698630136986302,
+      "mondrian_cov": 0.910958904109589,
+      "iso90_area": 12252.113326387103,
+      "rel_area": 1.8534025000737329,
+      "r100_iso90_area": 12541.008742717757,
+      "r100_iso90_area_sd": 393.9147488835887,
+      "r100_iso90_cov": 0.9031007002245309,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8387,
+        "Small_n": 93,
+        "Small_ci": [
+          0.7455,
+          0.9118
+        ],
+        "Medium": 0.8409,
+        "Medium_n": 88,
+        "Medium_ci": [
+          0.7424,
+          0.9227
+        ],
+        "Large": 0.9189,
+        "Large_n": 111,
+        "Large_ci": [
+          0.861,
+          0.9653
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8793,
+        "Small_sd": 0.0385,
+        "Small_p95": [
+          0.8128,
+          0.9425
+        ],
+        "Medium_mean": 0.8783,
+        "Medium_sd": 0.0378,
+        "Medium_p95": [
+          0.8061,
+          0.9466
+        ],
+        "Large_mean": 0.9449,
+        "Large_sd": 0.0209,
+        "Large_p95": [
+          0.8993,
+          0.9798
+        ]
+      },
+      "spearman_rho": 0.009695982970766943,
+      "edge_nll": 2.4206665747335574,
+      "mean_pred_sigma_tp": 6.09566576676826,
+      "latency_ms": 29.89657150004632,
+      "extra_params": 0
+    },
+    "TTA-4x": {
+      "mAP50": 0.5281935767092969,
+      "mAP50_95": 0.33512346954312905,
+      "per_class_AP50": {
+        "Impacted": 0.8986980486703966,
+        "Caries": 0.4095301634547399,
+        "Periapical Lesion": 0.34373260546312634,
+        "Deep Caries": 0.46081348924892496
+      },
+      "uD_ECE": 0.07543210203206605,
+      "MD_ECE": 0.10377359653011362,
+      "uBrier": 0.16893954244030712,
+      "q_global": 8.045125007629395,
+      "q_class": {
+        "0": 8.283943176269531,
+        "1": 8.335062980651855,
+        "2": 8.045125007629395,
+        "3": 10.053779602050781
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 214,
+        "2": 10,
+        "3": 43
+      },
+      "class_test_counts": {
+        "0": 75,
+        "1": 202,
+        "2": 10,
+        "3": 45
+      },
+      "class_mondrian_cov": {
+        "0": 0.8666666666666667,
+        "1": 0.8861386138613861,
+        "2": 1.0,
+        "3": 0.9777777777777777
+      },
+      "n_matched_test_tp": 332,
+      "iso90_cov": 0.8795180722891566,
+      "mondrian_cov": 0.8975903614457831,
+      "iso90_area": 12805.533705612623,
+      "rel_area": 1.993440139699959,
+      "r100_iso90_area": 13367.811788617435,
+      "r100_iso90_area_sd": 633.8249663836181,
+      "r100_iso90_cov": 0.9031331302548589,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8774,
+        "Small_n": 106,
+        "Small_ci": [
+          0.8031,
+          0.9437
+        ],
+        "Medium": 0.8667,
+        "Medium_n": 105,
+        "Medium_ci": [
+          0.7857,
+          0.9341
+        ],
+        "Large": 0.8926,
+        "Large_n": 121,
+        "Large_ci": [
+          0.8333,
+          0.9443
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8925,
+        "Small_sd": 0.0394,
+        "Small_p95": [
+          0.8224,
+          0.9663
+        ],
+        "Medium_mean": 0.9094,
+        "Medium_sd": 0.03,
+        "Medium_p95": [
+          0.8524,
+          0.9601
+        ],
+        "Large_mean": 0.9069,
+        "Large_sd": 0.0292,
+        "Large_p95": [
+          0.8451,
+          0.9542
+        ]
+      },
+      "spearman_rho": 0.13170838476054417,
+      "edge_nll": 2.7290235266041187,
+      "mean_pred_sigma_tp": 1.9324596256286983,
+      "latency_ms": 191.37382400003844,
+      "extra_params": 0
+    },
+    "Ensemble-3Seed": {
+      "mAP50": 0.5672867926148348,
+      "mAP50_95": 0.3645527529264192,
+      "per_class_AP50": {
+        "Impacted": 0.9074339852093658,
+        "Caries": 0.45492603899234235,
+        "Periapical Lesion": 0.38540910318557187,
+        "Deep Caries": 0.521378043072059
+      },
+      "uD_ECE": 0.0920434744127662,
+      "MD_ECE": 0.11023781146537398,
+      "uBrier": 0.17015474590214105,
+      "q_global": 6.5909423828125,
+      "q_class": {
+        "0": 6.581427574157715,
+        "1": 7.305905342102051,
+        "2": 6.5909423828125,
+        "3": 6.442031383514404
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 226,
+        "2": 8,
+        "3": 55
+      },
+      "class_test_counts": {
+        "0": 77,
+        "1": 228,
+        "2": 12,
+        "3": 47
+      },
+      "class_mondrian_cov": {
+        "0": 0.8441558441558441,
+        "1": 0.8728070175438597,
+        "2": 0.9166666666666666,
+        "3": 0.8297872340425532
+      },
+      "n_matched_test_tp": 364,
+      "iso90_cov": 0.8489010989010989,
+      "mondrian_cov": 0.8626373626373627,
+      "iso90_area": 13446.385446358534,
+      "rel_area": 2.080305624476882,
+      "r100_iso90_area": 14274.880209355028,
+      "r100_iso90_area_sd": 757.285265978127,
+      "r100_iso90_cov": 0.899622837482249,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8534,
+        "Small_n": 116,
+        "Small_ci": [
+          0.7923,
+          0.9055
+        ],
+        "Medium": 0.8667,
+        "Medium_n": 120,
+        "Medium_ci": [
+          0.7651,
+          0.9516
+        ],
+        "Large": 0.8281,
+        "Large_n": 128,
+        "Large_ci": [
+          0.7531,
+          0.9032
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.906,
+        "Small_sd": 0.0384,
+        "Small_p95": [
+          0.8288,
+          0.9737
+        ],
+        "Medium_mean": 0.9268,
+        "Medium_sd": 0.0336,
+        "Medium_p95": [
+          0.8619,
+          0.9766
+        ],
+        "Large_mean": 0.8677,
+        "Large_sd": 0.0315,
+        "Large_p95": [
+          0.81,
+          0.9254
+        ]
+      },
+      "spearman_rho": 0.11759443499435947,
+      "edge_nll": 2.6131117662200407,
+      "mean_pred_sigma_tp": 2.536396168131422,
+      "latency_ms": 113.8069534999886,
+      "extra_params": 18858680
+    },
+    "EquiVol-UQ": {
+      "mAP50": 0.4666180921765902,
+      "mAP50_95": 0.2984475651948695,
+      "per_class_AP50": {
+        "Impacted": 0.8672536729638418,
+        "Caries": 0.3330937104411521,
+        "Periapical Lesion": 0.3017936886856387,
+        "Deep Caries": 0.3643312966157285
+      },
+      "uD_ECE": 0.06567868428711578,
+      "MD_ECE": 0.10451237798869271,
+      "uBrier": 0.19440331511866663,
+      "q_global": 3.696436643600464,
+      "q_class": {
+        "0": 4.354131698608398,
+        "1": 3.696436643600464,
+        "2": 3.696436643600464,
+        "3": 8.95909309387207
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9594594594594594,
+        "1": 0.8855421686746988,
+        "2": 0.8888888888888888,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.9192982456140351,
+      "iso90_area": 10758.706251542188,
+      "rel_area": 1.709368146470722,
+      "r100_iso90_area": 11099.879248663,
+      "r100_iso90_area_sd": 331.68877591123703,
+      "r100_iso90_cov": 0.9025971556316906,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9278,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8797,
+          0.9753
+        ],
+        "Medium": 0.8506,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7653,
+          0.9278
+        ],
+        "Large": 0.8416,
+        "Large_n": 101,
+        "Large_ci": [
+          0.7596,
+          0.9091
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.91,
+        "Small_sd": 0.0309,
+        "Small_p95": [
+          0.8475,
+          0.9677
+        ],
+        "Medium_mean": 0.9048,
+        "Medium_sd": 0.0377,
+        "Medium_p95": [
+          0.8189,
+          0.9563
+        ],
+        "Large_mean": 0.894,
+        "Large_sd": 0.0375,
+        "Large_p95": [
+          0.8231,
+          0.9568
+        ]
+      },
+      "spearman_rho": 0.26772145384271445,
+      "edge_nll": 2.2404518109773046,
+      "mean_pred_sigma_tp": 3.25160422858439,
+      "latency_ms": 40.83470399999101,
+      "extra_params": 2211
+    }
+  },
+  "per_class_ap50": {
+    "Base YOLO11s": {
+      "Impacted": 0.8657490124581492,
+      "Caries": 0.33485775985172533,
+      "Periapical Lesion": 0.30158778574240325,
+      "Deep Caries": 0.3681526215756013
+    },
+    "EquiVol-UQ": {
+      "Impacted": 0.8672536729638418,
+      "Caries": 0.3330937104411521,
+      "Periapical Lesion": 0.3017936886856387,
+      "Deep Caries": 0.3643312966157285
+    }
+  },
+  "ablations": {
+    "Const-Pixel": {
+      "q_global": 13.75982666015625,
+      "q_class": {
+        "0": 14.422698974609375,
+        "1": 13.75982666015625,
+        "2": 13.75982666015625,
+        "3": 27.22662353515625
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.8918918918918919,
+        "1": 0.8674698795180723,
+        "2": 1.0,
+        "3": 0.9722222222222222
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8631578947368421,
+      "mondrian_cov": 0.8912280701754386,
+      "iso90_area": 11737.108916633506,
+      "rel_area": 1.8833762527089504,
+      "r100_iso90_area": 12336.787764798024,
+      "r100_iso90_area_sd": 444.16106287025997,
+      "r100_iso90_cov": 0.9019774458281415,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8866,
+        "Small_n": 97,
+        "Small_ci": [
+          0.7988,
+          0.9448
+        ],
+        "Medium": 0.8161,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7284,
+          0.8935
+        ],
+        "Large": 0.8812,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8011,
+          0.9423
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.9013,
+        "Small_sd": 0.0327,
+        "Small_p95": [
+          0.8285,
+          0.9586
+        ],
+        "Medium_mean": 0.8822,
+        "Medium_sd": 0.0368,
+        "Medium_p95": [
+          0.8092,
+          0.9381
+        ],
+        "Large_mean": 0.9202,
+        "Large_sd": 0.03,
+        "Large_p95": [
+          0.855,
+          0.9674
+        ]
+      },
+      "spearman_rho": 0.0,
+      "edge_nll": 3.701895543148643,
+      "mean_pred_sigma_tp": 1.0
+    },
+    "Size-Proportional": {
+      "q_global": 0.16970625519752502,
+      "q_class": {
+        "0": 0.2024824470281601,
+        "1": 0.15376408398151398,
+        "2": 0.16970625519752502,
+        "3": 0.2912367582321167
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9054054054054054,
+        "1": 0.9036144578313253,
+        "2": 1.0,
+        "3": 0.9722222222222222
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8947368421052632,
+      "mondrian_cov": 0.9157894736842105,
+      "iso90_area": 11614.001045318897,
+      "rel_area": 1.7940258680854775,
+      "r100_iso90_area": 11867.690037618175,
+      "r100_iso90_area_sd": 527.6838637214521,
+      "r100_iso90_cov": 0.9006713541100511,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9072,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8378,
+          0.9588
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7454,
+          0.918
+        ],
+        "Large": 0.9307,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8788,
+          0.9718
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8898,
+        "Small_sd": 0.033,
+        "Small_p95": [
+          0.8243,
+          0.9468
+        ],
+        "Medium_mean": 0.877,
+        "Medium_sd": 0.0389,
+        "Medium_p95": [
+          0.7979,
+          0.9352
+        ],
+        "Large_mean": 0.9318,
+        "Large_sd": 0.0266,
+        "Large_p95": [
+          0.8805,
+          0.9797
+        ]
+      },
+      "spearman_rho": 0.06510121719897397,
+      "edge_nll": 4.40239848945843,
+      "mean_pred_sigma_tp": 81.87001423082853
+    },
+    "DFL-TF": {
+      "q_global": 2.239370822906494,
+      "q_class": {
+        "0": 3.1506407260894775,
+        "1": 1.7949516773223877,
+        "2": 2.239370822906494,
+        "3": 3.8817477226257324
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.8918918918918919,
+        "1": 0.8614457831325302,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8771929824561403,
+      "mondrian_cov": 0.8912280701754386,
+      "iso90_area": 11915.783220053429,
+      "rel_area": 1.873974233060843,
+      "r100_iso90_area": 12542.937007847517,
+      "r100_iso90_area_sd": 538.2282613812223,
+      "r100_iso90_cov": 0.9028900703913441,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8557,
+        "Small_n": 97,
+        "Small_ci": [
+          0.7712,
+          0.9241
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7463,
+          0.9236
+        ],
+        "Large": 0.9307,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8834,
+          0.9745
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8916,
+        "Small_sd": 0.0339,
+        "Small_p95": [
+          0.8343,
+          0.9554
+        ],
+        "Medium_mean": 0.8667,
+        "Medium_sd": 0.0506,
+        "Medium_p95": [
+          0.7448,
+          0.9601
+        ],
+        "Large_mean": 0.9459,
+        "Large_sd": 0.0226,
+        "Large_p95": [
+          0.8939,
+          0.9841
+        ]
+      },
+      "spearman_rho": 0.02065390134036467,
+      "edge_nll": 2.4183420237694984,
+      "mean_pred_sigma_tp": 6.240784424438811
+    },
+    "Legacy Flat RoI-Only": {
+      "q_global": 3.3388657569885254,
+      "q_class": {
+        "0": 3.7102341651916504,
+        "1": 3.3384931087493896,
+        "2": 3.3388657569885254,
+        "3": 4.413567066192627
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.918918918918919,
+        "1": 0.8855421686746988,
+        "2": 1.0,
+        "3": 0.9166666666666666
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8771929824561403,
+      "mondrian_cov": 0.9017543859649123,
+      "iso90_area": 10914.38028384666,
+      "rel_area": 1.74228820212857,
+      "r100_iso90_area": 11255.372158155551,
+      "r100_iso90_area_sd": 326.77849883582024,
+      "r100_iso90_cov": 0.903762091427943,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9072,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8333,
+          0.9579
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7651,
+          0.9113
+        ],
+        "Large": 0.8812,
+        "Large_n": 101,
+        "Large_ci": [
+          0.806,
+          0.9438
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.9248,
+        "Small_sd": 0.0281,
+        "Small_p95": [
+          0.869,
+          0.9716
+        ],
+        "Medium_mean": 0.8819,
+        "Medium_sd": 0.0325,
+        "Medium_p95": [
+          0.8176,
+          0.9299
+        ],
+        "Large_mean": 0.904,
+        "Large_sd": 0.0321,
+        "Large_p95": [
+          0.8349,
+          0.963
+        ]
+      },
+      "spearman_rho": 0.2775783718013633,
+      "edge_nll": 2.2517161251650903,
+      "mean_pred_sigma_tp": 3.6593505265419943
+    },
+    "Legacy Proposed-v2": {
+      "q_global": 3.155179262161255,
+      "q_class": {
+        "0": 3.4607596397399902,
+        "1": 3.269331455230713,
+        "2": 3.155179262161255,
+        "3": 5.1915998458862305
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.8918918918918919,
+        "1": 0.8734939759036144,
+        "2": 1.0,
+        "3": 0.9722222222222222
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8701754385964913,
+      "mondrian_cov": 0.8947368421052632,
+      "iso90_area": 11289.488568622422,
+      "rel_area": 1.7961986455994818,
+      "r100_iso90_area": 11760.25875086542,
+      "r100_iso90_area_sd": 395.58531843279906,
+      "r100_iso90_cov": 0.9025475238750625,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9072,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8333,
+          0.9654
+        ],
+        "Medium": 0.8276,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.75,
+          0.9
+        ],
+        "Large": 0.8713,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8077,
+          0.9371
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.9076,
+        "Small_sd": 0.0322,
+        "Small_p95": [
+          0.8422,
+          0.9583
+        ],
+        "Medium_mean": 0.8757,
+        "Medium_sd": 0.0349,
+        "Medium_p95": [
+          0.8079,
+          0.9318
+        ],
+        "Large_mean": 0.9223,
+        "Large_sd": 0.0297,
+        "Large_p95": [
+          0.8654,
+          0.9718
+        ]
+      },
+      "spearman_rho": 0.2902172878157272,
+      "edge_nll": 2.257827118046962,
+      "mean_pred_sigma_tp": 4.0940398412838315,
+      "uD_ECE": 0.06170503795146942,
+      "MD_ECE": 0.09746809192010901
+    },
+    "Equi-DFL-Only": {
+      "q_global": 3.9631690979003906,
+      "q_class": {
+        "0": 4.340220928192139,
+        "1": 3.9631690979003906,
+        "2": 3.9631690979003906,
+        "3": 6.336395263671875
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9459459459459459,
+        "1": 0.891566265060241,
+        "2": 0.8888888888888888,
+        "3": 0.9444444444444444
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8947368421052632,
+      "mondrian_cov": 0.9122807017543859,
+      "iso90_area": 11497.660604665292,
+      "rel_area": 1.8318851826575275,
+      "r100_iso90_area": 11626.50392128968,
+      "r100_iso90_area_sd": 308.32578725498814,
+      "r100_iso90_cov": 0.9015682471372891,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9072,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8333,
+          0.9652
+        ],
+        "Medium": 0.8736,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.8,
+          0.9408
+        ],
+        "Large": 0.901,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8497,
+          0.9491
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8977,
+        "Small_sd": 0.0287,
+        "Small_p95": [
+          0.8491,
+          0.9492
+        ],
+        "Medium_mean": 0.8996,
+        "Medium_sd": 0.0406,
+        "Medium_p95": [
+          0.8126,
+          0.9556
+        ],
+        "Large_mean": 0.9069,
+        "Large_sd": 0.0366,
+        "Large_p95": [
+          0.8217,
+          0.9619
+        ]
+      },
+      "spearman_rho": 0.28453628324570296,
+      "edge_nll": 2.261858726756405,
+      "mean_pred_sigma_tp": 3.3617688459262514
+    },
+    "Equi-RoI-Only": {
+      "q_global": 4.155439853668213,
+      "q_class": {
+        "0": 4.435042381286621,
+        "1": 4.190107822418213,
+        "2": 4.155439853668213,
+        "3": 8.268030166625977
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9054054054054054,
+        "1": 0.8674698795180723,
+        "2": 1.0,
+        "3": 0.9722222222222222
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.8947368421052632,
+      "iso90_area": 11722.107477085592,
+      "rel_area": 1.8821209394193035,
+      "r100_iso90_area": 12115.912100271045,
+      "r100_iso90_area_sd": 380.72861386153807,
+      "r100_iso90_cov": 0.9003611820687202,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8866,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8055,
+          0.9462
+        ],
+        "Medium": 0.8506,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7796,
+          0.9202
+        ],
+        "Large": 0.8812,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8087,
+          0.9433
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.9012,
+        "Small_sd": 0.0376,
+        "Small_p95": [
+          0.8276,
+          0.9588
+        ],
+        "Medium_mean": 0.8859,
+        "Medium_sd": 0.0344,
+        "Medium_p95": [
+          0.8136,
+          0.9419
+        ],
+        "Large_mean": 0.9128,
+        "Large_sd": 0.0323,
+        "Large_p95": [
+          0.8357,
+          0.9707
+        ]
+      },
+      "spearman_rho": 0.15957392719554653,
+      "edge_nll": 2.3012488496624495,
+      "mean_pred_sigma_tp": 3.310283729277159
+    },
+    "Equi-NoCUVV": {
+      "q_global": 3.706888198852539,
+      "q_class": {
+        "0": 4.16198205947876,
+        "1": 3.751216173171997,
+        "2": 3.706888198852539,
+        "3": 8.785615921020508
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9459459459459459,
+        "1": 0.8734939759036144,
+        "2": 0.8888888888888888,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8631578947368421,
+      "mondrian_cov": 0.9087719298245615,
+      "iso90_area": 10828.927666086856,
+      "rel_area": 1.7188821417040767,
+      "r100_iso90_area": 11230.167263547593,
+      "r100_iso90_area_sd": 323.87164190615385,
+      "r100_iso90_cov": 0.9030461975402752,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8969,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8325,
+          0.9492
+        ],
+        "Medium": 0.8276,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7306,
+          0.9096
+        ],
+        "Large": 0.8614,
+        "Large_n": 101,
+        "Large_ci": [
+          0.78,
+          0.9304
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.9108,
+        "Small_sd": 0.0301,
+        "Small_p95": [
+          0.855,
+          0.9622
+        ],
+        "Medium_mean": 0.9047,
+        "Medium_sd": 0.0394,
+        "Medium_p95": [
+          0.8295,
+          0.9672
+        ],
+        "Large_mean": 0.895,
+        "Large_sd": 0.0332,
+        "Large_p95": [
+          0.816,
+          0.952
+        ]
+      },
+      "spearman_rho": 0.29600070219230923,
+      "edge_nll": 2.2443474203670757,
+      "mean_pred_sigma_tp": 3.2630273684075006,
+      "uD_ECE": 0.09244725963999999
+    },
+    "Equi-NLL (2.1K)": {
+      "q_global": 3.813387393951416,
+      "q_class": {
+        "0": 4.020224094390869,
+        "1": 3.7525081634521484,
+        "2": 3.813387393951416,
+        "3": 8.889768600463867
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9459459459459459,
+        "1": 0.891566265060241,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8947368421052632,
+      "mondrian_cov": 0.9228070175438596,
+      "iso90_area": 11243.63610577103,
+      "rel_area": 1.7920138691589367,
+      "r100_iso90_area": 11451.739693740708,
+      "r100_iso90_area_sd": 398.8049620717653,
+      "r100_iso90_cov": 0.9009138237527493,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9278,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8695,
+          0.9745
+        ],
+        "Medium": 0.8736,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.8036,
+          0.9383
+        ],
+        "Large": 0.8812,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8097,
+          0.9455
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.9072,
+        "Small_sd": 0.0358,
+        "Small_p95": [
+          0.8419,
+          0.9672
+        ],
+        "Medium_mean": 0.898,
+        "Medium_sd": 0.0324,
+        "Medium_p95": [
+          0.8389,
+          0.9511
+        ],
+        "Large_mean": 0.8979,
+        "Large_sd": 0.0313,
+        "Large_p95": [
+          0.824,
+          0.9477
+        ]
+      },
+      "spearman_rho": 0.22639526475633476,
+      "edge_nll": 2.2522185310338476,
+      "mean_pred_sigma_tp": 3.4258124467573667,
+      "uD_ECE": 0.06756120500550876,
+      "MD_ECE": 0.09965986934816226
+    },
+    "EquiVol-Isotropic": {
+      "q_global": 4.2461323738098145,
+      "q_class": {
+        "0": 4.520058631896973,
+        "1": 4.2461323738098145,
+        "2": 4.2461323738098145,
+        "3": 9.474897384643555
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9054054054054054,
+        "1": 0.8674698795180723,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.8982456140350877,
+      "iso90_area": 11953.941976132162,
+      "rel_area": 1.9054915500670138,
+      "r100_iso90_area": 12537.766657854321,
+      "r100_iso90_area_sd": 534.810148971034,
+      "r100_iso90_cov": 0.9025914742615049,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.8866,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8023,
+          0.9465
+        ],
+        "Medium": 0.8391,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7558,
+          0.9172
+        ],
+        "Large": 0.8911,
+        "Large_n": 101,
+        "Large_ci": [
+          0.8182,
+          0.9511
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.8964,
+        "Small_sd": 0.0354,
+        "Small_p95": [
+          0.8232,
+          0.9586
+        ],
+        "Medium_mean": 0.8828,
+        "Medium_sd": 0.0385,
+        "Medium_p95": [
+          0.8128,
+          0.9438
+        ],
+        "Large_mean": 0.9262,
+        "Large_sd": 0.0254,
+        "Large_p95": [
+          0.8776,
+          0.9666
+        ]
+      },
+      "spearman_rho": 0.022108825950526743,
+      "edge_nll": 2.308235809893403,
+      "mean_pred_sigma_tp": 3.338823662306133,
+      "uD_ECE": 0.062439963660449134,
+      "MD_ECE": 0.09946888703664435
+    },
+    "EquiVol-PureIFT": {
+      "q_global": 5.620541572570801,
+      "q_class": {
+        "0": 6.227306365966797,
+        "1": 5.620541572570801,
+        "2": 5.620541572570801,
+        "3": 14.274545669555664
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9459459459459459,
+        "1": 0.8734939759036144,
+        "2": 0.8888888888888888,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.9087719298245615,
+      "iso90_area": 10735.213343307003,
+      "rel_area": 1.7058855916199762,
+      "r100_iso90_area": 11109.721651423879,
+      "r100_iso90_area_sd": 374.6452335059443,
+      "r100_iso90_cov": 0.9021805206713176,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9175,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8641,
+          0.9665
+        ],
+        "Medium": 0.8506,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7653,
+          0.9196
+        ],
+        "Large": 0.8515,
+        "Large_n": 101,
+        "Large_ci": [
+          0.768,
+          0.9196
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.91,
+        "Small_sd": 0.0343,
+        "Small_p95": [
+          0.8543,
+          0.9734
+        ],
+        "Medium_mean": 0.9026,
+        "Medium_sd": 0.0355,
+        "Medium_p95": [
+          0.8146,
+          0.9491
+        ],
+        "Large_mean": 0.8949,
+        "Large_sd": 0.0349,
+        "Large_p95": [
+          0.8249,
+          0.9568
+        ]
+      },
+      "spearman_rho": 0.26424033549604026,
+      "edge_nll": 2.409141279483927,
+      "mean_pred_sigma_tp": 2.1275974257996206,
+      "uD_ECE": 0.06750434214227845
+    },
+    "EquiVol-NoPAQ": {
+      "q_global": 3.696436643600464,
+      "q_class": {
+        "0": 4.354131698608398,
+        "1": 3.696436643600464,
+        "2": 3.696436643600464,
+        "3": 8.95909309387207
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9459459459459459,
+        "1": 0.8855421686746988,
+        "2": 0.8888888888888888,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.9157894736842105,
+      "iso90_area": 10751.470263419975,
+      "rel_area": 1.707923751279353,
+      "r100_iso90_area": 11111.743085047881,
+      "r100_iso90_area_sd": 351.4608280390584,
+      "r100_iso90_cov": 0.9025621316537905,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9278,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8797,
+          0.9753
+        ],
+        "Medium": 0.8506,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7653,
+          0.9278
+        ],
+        "Large": 0.8416,
+        "Large_n": 101,
+        "Large_ci": [
+          0.7596,
+          0.9091
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.91,
+        "Small_sd": 0.0309,
+        "Small_p95": [
+          0.8475,
+          0.9677
+        ],
+        "Medium_mean": 0.9047,
+        "Medium_sd": 0.0375,
+        "Medium_p95": [
+          0.8189,
+          0.957
+        ],
+        "Large_mean": 0.894,
+        "Large_sd": 0.0375,
+        "Large_p95": [
+          0.8231,
+          0.9568
+        ]
+      },
+      "spearman_rho": 0.2673942192982173,
+      "edge_nll": 2.241010367770929,
+      "mean_pred_sigma_tp": 3.24662029879135,
+      "uD_ECE": 0.06567868428711578,
+      "MD_ECE": 0.10451237798869271
+    },
+    "EquiVol-BoxTS": {
+      "q_global": 3.696436643600464,
+      "q_class": {
+        "0": 4.354131698608398,
+        "1": 3.696436643600464,
+        "2": 3.696436643600464,
+        "3": 8.95909309387207
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9594594594594594,
+        "1": 0.8855421686746988,
+        "2": 0.8888888888888888,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.9192982456140351,
+      "iso90_area": 10758.706251542188,
+      "rel_area": 1.709368146470722,
+      "r100_iso90_area": 11099.879248663,
+      "r100_iso90_area_sd": 331.68877591123703,
+      "r100_iso90_cov": 0.9025971556316906,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9278,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8797,
+          0.9753
+        ],
+        "Medium": 0.8506,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7653,
+          0.9278
+        ],
+        "Large": 0.8416,
+        "Large_n": 101,
+        "Large_ci": [
+          0.7596,
+          0.9091
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.91,
+        "Small_sd": 0.0309,
+        "Small_p95": [
+          0.8475,
+          0.9677
+        ],
+        "Medium_mean": 0.9048,
+        "Medium_sd": 0.0377,
+        "Medium_p95": [
+          0.8189,
+          0.9563
+        ],
+        "Large_mean": 0.894,
+        "Large_sd": 0.0375,
+        "Large_p95": [
+          0.8231,
+          0.9568
+        ]
+      },
+      "spearman_rho": 0.26772145384271445,
+      "edge_nll": 2.2404518109773046,
+      "mean_pred_sigma_tp": 3.25160422858439,
+      "uD_ECE": 0.06524904080848584,
+      "MD_ECE": 0.13697916692550727
+    },
+    "EquiVol-UQ (Full v4)": {
+      "q_global": 3.696436643600464,
+      "q_class": {
+        "0": 4.354131698608398,
+        "1": 3.696436643600464,
+        "2": 3.696436643600464,
+        "3": 8.95909309387207
+      },
+      "class_cal_counts": {
+        "0": 77,
+        "1": 178,
+        "2": 6,
+        "3": 36
+      },
+      "class_test_counts": {
+        "0": 74,
+        "1": 166,
+        "2": 9,
+        "3": 36
+      },
+      "class_mondrian_cov": {
+        "0": 0.9594594594594594,
+        "1": 0.8855421686746988,
+        "2": 0.8888888888888888,
+        "3": 1.0
+      },
+      "n_matched_test_tp": 285,
+      "iso90_cov": 0.8736842105263158,
+      "mondrian_cov": 0.9192982456140351,
+      "iso90_area": 10758.706251542188,
+      "rel_area": 1.709368146470722,
+      "r100_iso90_area": 11099.879248663,
+      "r100_iso90_area_sd": 331.68877591123703,
+      "r100_iso90_cov": 0.9025971556316906,
+      "size_tertile_cov_1split": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small": 0.9278,
+        "Small_n": 97,
+        "Small_ci": [
+          0.8797,
+          0.9753
+        ],
+        "Medium": 0.8506,
+        "Medium_n": 87,
+        "Medium_ci": [
+          0.7653,
+          0.9278
+        ],
+        "Large": 0.8416,
+        "Large_n": 101,
+        "Large_ci": [
+          0.7596,
+          0.9091
+        ]
+      },
+      "size_tertile_cov_100x": {
+        "thresholds_px2": [
+          5166.1,
+          7163.7
+        ],
+        "threshold_source": "train_gt",
+        "Small_mean": 0.91,
+        "Small_sd": 0.0309,
+        "Small_p95": [
+          0.8475,
+          0.9677
+        ],
+        "Medium_mean": 0.9048,
+        "Medium_sd": 0.0377,
+        "Medium_p95": [
+          0.8189,
+          0.9563
+        ],
+        "Large_mean": 0.894,
+        "Large_sd": 0.0375,
+        "Large_p95": [
+          0.8231,
+          0.9568
+        ]
+      },
+      "spearman_rho": 0.26772145384271445,
+      "edge_nll": 2.2404518109773046,
+      "mean_pred_sigma_tp": 3.25160422858439,
+      "uD_ECE": 0.06567868428711578,
+      "MD_ECE": 0.10451237798869271
+    }
+  },
+  "paired_permutation_tests": {
+    "EquiVol-UQ vs. Const-Pixel": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 978.4,
+      "rel_red_pct": 8.34,
+      "ci_low": 885.73,
+      "ci_high": 1064.36,
+      "cohens_d": 1.514,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. Size-Proportional": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 855.29,
+      "rel_red_pct": 7.36,
+      "ci_low": 682.87,
+      "ci_high": 1043.19,
+      "cohens_d": 0.674,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. DFL-TF": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 1157.08,
+      "rel_red_pct": 9.71,
+      "ci_low": 939.1,
+      "ci_high": 1414.57,
+      "cohens_d": 0.675,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. Legacy Flat RoI-Only": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 155.67,
+      "rel_red_pct": 1.43,
+      "ci_low": 71.35,
+      "ci_high": 223.6,
+      "cohens_d": 0.265,
+      "p_value": 0.0009998000399920016,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.001363363690898184
+    },
+    "EquiVol-UQ vs. Legacy Proposed-v2": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 530.78,
+      "rel_red_pct": 4.7,
+      "ci_low": 456.74,
+      "ci_high": 604.63,
+      "cohens_d": 0.981,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. Equi-DFL-Only": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 738.95,
+      "rel_red_pct": 6.43,
+      "ci_low": 669.38,
+      "ci_high": 816.6,
+      "cohens_d": 1.258,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. Equi-RoI-Only": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 963.4,
+      "rel_red_pct": 8.22,
+      "ci_low": 872.68,
+      "ci_high": 1046.25,
+      "cohens_d": 1.537,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. Equi-NoCUVV": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 70.22,
+      "rel_red_pct": 0.65,
+      "ci_low": 22.14,
+      "ci_high": 127.77,
+      "cohens_d": 0.192,
+      "p_value": 0.010597880423915218,
+      "lesion_p_value": 0.0021995600879824036,
+      "q_fdr": 0.013247350529894023
+    },
+    "EquiVol-UQ vs. Equi-NLL (2.1K)": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 484.93,
+      "rel_red_pct": 4.31,
+      "ci_low": 438.81,
+      "ci_high": 532.38,
+      "cohens_d": 1.246,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. EquiVol-Isotropic": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 1195.24,
+      "rel_red_pct": 10.0,
+      "ci_low": 1117.04,
+      "ci_high": 1267.89,
+      "cohens_d": 1.937,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. EquiVol-PureIFT": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": -23.49,
+      "rel_red_pct": -0.22,
+      "ci_low": -63.11,
+      "ci_high": 8.22,
+      "cohens_d": -0.088,
+      "p_value": 0.1917616476704659,
+      "lesion_p_value": 0.13797240551889622,
+      "q_fdr": 0.20545890821835636
+    },
+    "EquiVol-UQ vs. EquiVol-NoPAQ": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": -7.24,
+      "rel_red_pct": -0.07,
+      "ci_low": -17.73,
+      "ci_high": -0.94,
+      "cohens_d": -0.115,
+      "p_value": 0.03099380123975205,
+      "lesion_p_value": 0.015396920615876825,
+      "q_fdr": 0.03576207835356006
+    },
+    "EquiVol-UQ vs. E2E-Laplace": {
+      "paired_clusters": 74,
+      "paired_n": 262,
+      "area_red": 1207.45,
+      "rel_red_pct": 9.97,
+      "ci_low": 940.91,
+      "ci_high": 1484.48,
+      "cohens_d": 0.649,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. TTA-4x": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 1216.98,
+      "rel_red_pct": 10.16,
+      "ci_low": 643.9,
+      "ci_high": 1921.15,
+      "cohens_d": 0.242,
+      "p_value": 0.0001999600079984003,
+      "lesion_p_value": 0.0001999600079984003,
+      "q_fdr": 0.00029994001199760045
+    },
+    "EquiVol-UQ vs. Ensemble-3Seed": {
+      "paired_clusters": 79,
+      "paired_n": 285,
+      "area_red": 282.26,
+      "rel_red_pct": 2.56,
+      "ci_low": -120.95,
+      "ci_high": 802.22,
+      "cohens_d": 0.078,
+      "p_value": 0.23875224955008997,
+      "lesion_p_value": 0.1923615276944611,
+      "q_fdr": 0.23875224955008997
+    }
+  },
+  "cross_arch_3seed": {
+    "YOLO11s": {
+      "base_map50_mean": 0.48653932752894996,
+      "base_map50_sd": 0.034276058350160184,
+      "equivol_map50_mean": 0.4854352398917789,
+      "equivol_map50_sd": 0.0332555027949827,
+      "base_ece_mean": 0.09265349036096587,
+      "base_ece_sd": 0.0007363296344591048,
+      "equivol_ece_mean": 0.05735910475026971,
+      "equivol_ece_sd": 0.00809778713404563,
+      "equivol_mdece_mean": 0.12301922003450322,
+      "equivol_mdece_sd": 0.01622199630843453,
+      "size_r100_mean": 11946.805342689011,
+      "size_r100_sd": 359.71768906411717,
+      "v2_r100_mean": 11425.718327508343,
+      "v2_r100_sd": 350.05839191553173,
+      "equi_nll_r100_mean": 11316.232447891894,
+      "equi_nll_r100_sd": 202.63802138940002,
+      "equivol_r100_mean": 11279.613243591151,
+      "equivol_r100_sd": 305.24635648278695,
+      "per_seed_details": [
+        {
+          "seed": 42,
+          "base_map50": 0.4676,
+          "equivol_map50": 0.4666,
+          "base_ece": 0.0924,
+          "equivol_ece": 0.0657,
+          "equivol_1s_cov": 0.8737,
+          "equivol_r100": 11099.9,
+          "v2_r100": 11760.3
+        },
+        {
+          "seed": 102,
+          "base_map50": 0.5261,
+          "equivol_map50": 0.5238,
+          "base_ece": 0.092,
+          "equivol_ece": 0.0495,
+          "equivol_1s_cov": 0.8497,
+          "equivol_r100": 11106.9,
+          "v2_r100": 11062.0
+        },
+        {
+          "seed": 202,
+          "base_map50": 0.4659,
+          "equivol_map50": 0.4659,
+          "base_ece": 0.0935,
+          "equivol_ece": 0.0569,
+          "equivol_1s_cov": 0.8901,
+          "equivol_r100": 11632.1,
+          "v2_r100": 11454.9
+        }
+      ]
+    },
+    "YOLOv8s": {
+      "base_map50_mean": 0.4469100221823617,
+      "base_map50_sd": 0.018546711619533952,
+      "equivol_map50_mean": 0.44793363063382624,
+      "equivol_map50_sd": 0.0195742524317418,
+      "base_ece_mean": 0.12654514297204053,
+      "base_ece_sd": 0.013470248746367486,
+      "equivol_ece_mean": 0.06372812914752686,
+      "equivol_ece_sd": 0.014719985613999243,
+      "equivol_mdece_mean": 0.1264217621927714,
+      "equivol_mdece_sd": 0.025424503737651448,
+      "size_r100_mean": 11864.358770125613,
+      "size_r100_sd": 265.7891609581684,
+      "v2_r100_mean": 11460.309918309946,
+      "v2_r100_sd": 208.64199267873752,
+      "equi_nll_r100_mean": 11262.468441596939,
+      "equi_nll_r100_sd": 330.55442683811907,
+      "equivol_r100_mean": 11169.31111278061,
+      "equivol_r100_sd": 405.5790992741443,
+      "per_seed_details": [
+        {
+          "seed": 42,
+          "base_map50": 0.4255,
+          "equivol_map50": 0.4253,
+          "base_ece": 0.1282,
+          "equivol_ece": 0.0804,
+          "equivol_1s_cov": 0.8932,
+          "equivol_r100": 10706.2,
+          "v2_r100": 11293.2
+        },
+        {
+          "seed": 102,
+          "base_map50": 0.4563,
+          "equivol_map50": 0.4594,
+          "base_ece": 0.1123,
+          "equivol_ece": 0.0582,
+          "equivol_1s_cov": 0.887,
+          "equivol_r100": 11340.5,
+          "v2_r100": 11393.6
+        },
+        {
+          "seed": 202,
+          "base_map50": 0.4589,
+          "equivol_map50": 0.4591,
+          "base_ece": 0.1391,
+          "equivol_ece": 0.0526,
+          "equivol_1s_cov": 0.8889,
+          "equivol_r100": 11461.2,
+          "v2_r100": 11694.2
+        }
+      ]
+    }
+  },
+  "safety_audit": {
+    "alpha_fnr": 0.6,
+    "delta": 0.05,
+    "split_cal_fit_frac": 0.35,
+    "single_split": {
+      "alpha_fnr": 0.6,
+      "floor_test_fnr": 0.38764225042634143,
+      "crc_test_fnr": 0.6009633674406402,
+      "rcps_eb_test_fnr": 0.42282668404827495,
+      "rcps_hoeff_test_fnr": 0.5071479814377541,
+      "mondrian_cov": 0.9192982456140351
+    },
+    "shared_cal_100x": {
+      "floor_mean": 0.38813840226955487,
+      "floor_sd": 0.02264865251214202,
+      "crc_mean": 0.5983195644997257,
+      "crc_sd": 0.04649871161249634,
+      "rcps_eb_mean": 0.4157665074622024,
+      "rcps_eb_sd": 0.04099253863158788,
+      "rcps_eb_viol_rate": 0.0,
+      "rcps_hoeff_mean": 0.47128757309404856,
+      "rcps_hoeff_sd": 0.04729351479907646,
+      "rcps_hoeff_viol_rate": 0.0,
+      "mondrian_mean": 0.9152622136156751,
+      "mondrian_sd": 0.028790511003075038,
+      "mondrian_below_85_rate": 0.03,
+      "raw_distributions": {
+        "crc_fnr": [
+          0.6249,
+          0.577,
+          0.6557,
+          0.632,
+          0.585,
+          0.7097,
+          0.5345,
+          0.5869,
+          0.5933,
+          0.6171,
+          0.5812,
+          0.6495,
+          0.5875,
+          0.6534,
+          0.4166,
+          0.603,
+          0.6601,
+          0.5115,
+          0.6159,
+          0.6596,
+          0.5613,
+          0.619,
+          0.6151,
+          0.59,
+          0.6234,
+          0.699,
+          0.603,
+          0.6221,
+          0.4836,
+          0.6044,
+          0.6191,
+          0.55,
+          0.587,
+          0.5978,
+          0.5829,
+          0.5837,
+          0.6727,
+          0.5993,
+          0.5112,
+          0.5807,
+          0.6846,
+          0.5911,
+          0.5774,
+          0.5855,
+          0.5808,
+          0.6116,
+          0.5952,
+          0.5755,
+          0.6004,
+          0.6091,
+          0.5922,
+          0.5861,
+          0.5365,
+          0.6364,
+          0.6191,
+          0.6117,
+          0.6224,
+          0.5496,
+          0.6127,
+          0.5263,
+          0.5807,
+          0.5499,
+          0.6417,
+          0.5766,
+          0.5793,
+          0.6522,
+          0.6041,
+          0.5761,
+          0.6369,
+          0.5936,
+          0.6621,
+          0.5679,
+          0.6286,
+          0.6471,
+          0.6157,
+          0.5879,
+          0.658,
+          0.5737,
+          0.5299,
+          0.542,
+          0.5613,
+          0.5548,
+          0.6625,
+          0.6413,
+          0.5526,
+          0.6052,
+          0.5852,
+          0.5375,
+          0.5768,
+          0.5892,
+          0.7092,
+          0.6443,
+          0.627,
+          0.6368,
+          0.5972,
+          0.5842,
+          0.6124,
+          0.5639,
+          0.5314,
+          0.5917
+        ],
+        "rcps_eb_fnr": [
+          0.443,
+          0.4003,
+          0.4408,
+          0.4287,
+          0.3882,
+          0.484,
+          0.3557,
+          0.4438,
+          0.4164,
+          0.3642,
+          0.4397,
+          0.4448,
+          0.4224,
+          0.5018,
+          0.3297,
+          0.4312,
+          0.4402,
+          0.3562,
+          0.4123,
+          0.418,
+          0.3703,
+          0.4511,
+          0.4392,
+          0.4105,
+          0.4211,
+          0.5119,
+          0.4056,
+          0.4219,
+          0.3142,
+          0.3933,
+          0.4185,
+          0.4203,
+          0.4342,
+          0.3847,
+          0.4202,
+          0.449,
+          0.458,
+          0.3748,
+          0.355,
+          0.3924,
+          0.5264,
+          0.3948,
+          0.4208,
+          0.4443,
+          0.3744,
+          0.4674,
+          0.4075,
+          0.4045,
+          0.4412,
+          0.4547,
+          0.389,
+          0.4654,
+          0.3923,
+          0.4209,
+          0.4055,
+          0.4076,
+          0.3736,
+          0.3611,
+          0.4359,
+          0.3892,
+          0.3895,
+          0.3925,
+          0.4849,
+          0.4317,
+          0.3857,
+          0.4027,
+          0.4423,
+          0.4,
+          0.4416,
+          0.4493,
+          0.4872,
+          0.3805,
+          0.377,
+          0.4401,
+          0.3725,
+          0.4189,
+          0.4827,
+          0.4073,
+          0.3537,
+          0.3629,
+          0.369,
+          0.3914,
+          0.4448,
+          0.4293,
+          0.4204,
+          0.4006,
+          0.457,
+          0.341,
+          0.3853,
+          0.3764,
+          0.4913,
+          0.4046,
+          0.4791,
+          0.4506,
+          0.3985,
+          0.4396,
+          0.4471,
+          0.3451,
+          0.3662,
+          0.4524
+        ],
+        "mondrian_cov": [
+          0.9055,
+          0.9366,
+          0.8947,
+          0.8771,
+          0.9025,
+          0.9182,
+          0.9649,
+          0.9098,
+          0.8662,
+          0.8967,
+          0.9562,
+          0.9299,
+          0.9514,
+          0.9007,
+          0.9238,
+          0.9458,
+          0.8595,
+          0.8882,
+          0.8869,
+          0.9184,
+          0.9169,
+          0.9051,
+          0.913,
+          0.8811,
+          0.9315,
+          0.9152,
+          0.9212,
+          0.9356,
+          0.9306,
+          0.894,
+          0.9023,
+          0.8779,
+          0.9463,
+          0.8384,
+          0.9032,
+          0.9481,
+          0.9119,
+          0.8811,
+          0.9671,
+          0.9338,
+          0.9195,
+          0.8794,
+          0.947,
+          0.8736,
+          0.9349,
+          0.9357,
+          0.922,
+          0.8838,
+          0.9362,
+          0.8967,
+          0.9103,
+          0.8842,
+          0.9075,
+          0.8844,
+          0.8857,
+          0.8844,
+          0.9079,
+          0.9354,
+          0.9744,
+          0.8388,
+          0.9366,
+          0.9297,
+          0.9193,
+          0.9278,
+          0.9231,
+          0.887,
+          0.901,
+          0.9367,
+          0.8836,
+          0.9042,
+          0.9404,
+          0.9201,
+          0.8451,
+          0.9564,
+          0.9458,
+          0.9356,
+          0.8907,
+          0.9622,
+          0.9454,
+          0.906,
+          0.9446,
+          0.9394,
+          0.9164,
+          0.9075,
+          0.9044,
+          0.9357,
+          0.9322,
+          0.9492,
+          0.9362,
+          0.9495,
+          0.8976,
+          0.8958,
+          0.9493,
+          0.8669,
+          0.9298,
+          0.944,
+          0.9458,
+          0.9281,
+          0.8915,
+          0.9363
+        ]
+      }
+    },
+    "split_cal_100x": {
+      "floor_mean": 0.38804431214454427,
+      "floor_sd": 0.020091743101975392,
+      "crc_mean": 0.5929041350414385,
+      "crc_sd": 0.04574382190220203,
+      "rcps_eb_mean": 0.3890033321280933,
+      "rcps_eb_sd": 0.021569275371903812,
+      "rcps_eb_viol_rate": 0.0,
+      "rcps_hoeff_mean": 0.4433652934647818,
+      "rcps_hoeff_sd": 0.04332393868692367,
+      "rcps_hoeff_viol_rate": 0.0,
+      "mondrian_mean": 0.9172230257855848,
+      "mondrian_sd": 0.030093698132993625,
+      "mondrian_below_85_rate": 0.01,
+      "raw_distributions": {
+        "crc_fnr": [
+          0.6218,
+          0.5704,
+          0.6487,
+          0.5793,
+          0.5344,
+          0.6387,
+          0.57,
+          0.5821,
+          0.6157,
+          0.5944,
+          0.5363,
+          0.588,
+          0.6692,
+          0.6167,
+          0.6044,
+          0.6282,
+          0.5941,
+          0.7074,
+          0.5495,
+          0.6648,
+          0.6384,
+          0.603,
+          0.6339,
+          0.5509,
+          0.5581,
+          0.6112,
+          0.5698,
+          0.5701,
+          0.579,
+          0.6144,
+          0.5719,
+          0.6053,
+          0.6754,
+          0.4771,
+          0.5487,
+          0.5844,
+          0.5869,
+          0.5695,
+          0.484,
+          0.6209,
+          0.6444,
+          0.6406,
+          0.5323,
+          0.6472,
+          0.6151,
+          0.6191,
+          0.6017,
+          0.5659,
+          0.6434,
+          0.6185,
+          0.5871,
+          0.6164,
+          0.4652,
+          0.5587,
+          0.5119,
+          0.6403,
+          0.614,
+          0.5069,
+          0.5522,
+          0.6058,
+          0.5989,
+          0.5495,
+          0.6022,
+          0.5841,
+          0.6145,
+          0.6263,
+          0.5778,
+          0.6291,
+          0.6276,
+          0.6187,
+          0.6107,
+          0.5378,
+          0.5464,
+          0.5639,
+          0.6525,
+          0.6719,
+          0.5866,
+          0.6118,
+          0.7205,
+          0.557,
+          0.5852,
+          0.5411,
+          0.5934,
+          0.5819,
+          0.5621,
+          0.5566,
+          0.5345,
+          0.6032,
+          0.5216,
+          0.5841,
+          0.527,
+          0.5654,
+          0.6111,
+          0.6055,
+          0.6497,
+          0.5896,
+          0.594,
+          0.6044,
+          0.5956,
+          0.6427
+        ],
+        "rcps_eb_fnr": [
+          0.3996,
+          0.3766,
+          0.3826,
+          0.3841,
+          0.3411,
+          0.433,
+          0.3741,
+          0.3711,
+          0.4297,
+          0.3875,
+          0.3603,
+          0.3871,
+          0.4123,
+          0.3646,
+          0.3942,
+          0.3737,
+          0.3879,
+          0.4077,
+          0.4003,
+          0.4279,
+          0.3841,
+          0.375,
+          0.3863,
+          0.3719,
+          0.3583,
+          0.4504,
+          0.3959,
+          0.3758,
+          0.3895,
+          0.3879,
+          0.3868,
+          0.4007,
+          0.3863,
+          0.3721,
+          0.3931,
+          0.3876,
+          0.4062,
+          0.4106,
+          0.3541,
+          0.441,
+          0.385,
+          0.4137,
+          0.3691,
+          0.3902,
+          0.3992,
+          0.4153,
+          0.3975,
+          0.3667,
+          0.3911,
+          0.3956,
+          0.3965,
+          0.3882,
+          0.3593,
+          0.3745,
+          0.3818,
+          0.3777,
+          0.4043,
+          0.3699,
+          0.3685,
+          0.413,
+          0.3763,
+          0.3696,
+          0.4031,
+          0.3822,
+          0.3969,
+          0.3602,
+          0.4173,
+          0.4291,
+          0.4116,
+          0.3948,
+          0.3867,
+          0.3926,
+          0.3929,
+          0.3494,
+          0.4098,
+          0.4177,
+          0.3769,
+          0.3913,
+          0.4268,
+          0.3461,
+          0.4277,
+          0.4202,
+          0.3893,
+          0.3588,
+          0.3949,
+          0.365,
+          0.3775,
+          0.3836,
+          0.3653,
+          0.3897,
+          0.3758,
+          0.36,
+          0.3926,
+          0.3586,
+          0.4049,
+          0.3951,
+          0.361,
+          0.385,
+          0.3884,
+          0.4099
+        ],
+        "mondrian_cov": [
+          0.9091,
+          0.925,
+          0.884,
+          0.8993,
+          0.9126,
+          0.8913,
+          0.9204,
+          0.9324,
+          0.927,
+          0.9382,
+          0.9498,
+          0.8789,
+          0.8685,
+          0.9097,
+          0.9272,
+          0.9379,
+          0.9631,
+          0.9738,
+          0.9115,
+          0.9416,
+          0.8759,
+          0.8746,
+          0.8713,
+          0.9377,
+          0.9236,
+          0.964,
+          0.9175,
+          0.9272,
+          0.9669,
+          0.8986,
+          0.9644,
+          0.9358,
+          0.9384,
+          0.9356,
+          0.9132,
+          0.887,
+          0.9228,
+          0.9461,
+          0.9102,
+          0.9422,
+          0.8968,
+          0.917,
+          0.9307,
+          0.9423,
+          0.8791,
+          0.9328,
+          0.9004,
+          0.8908,
+          0.9276,
+          0.9044,
+          0.8821,
+          0.9234,
+          0.9023,
+          0.8997,
+          0.9123,
+          0.9371,
+          0.9304,
+          0.9187,
+          0.9048,
+          0.8726,
+          0.949,
+          0.9319,
+          0.8652,
+          0.9404,
+          0.935,
+          0.8774,
+          0.9438,
+          0.8845,
+          0.8973,
+          0.92,
+          0.9132,
+          0.9069,
+          0.879,
+          0.9083,
+          0.9429,
+          0.9423,
+          0.8638,
+          0.9888,
+          0.9213,
+          0.9492,
+          0.898,
+          0.9107,
+          0.9062,
+          0.9371,
+          0.9223,
+          0.9759,
+          0.9119,
+          0.9228,
+          0.865,
+          0.9196,
+          0.9094,
+          0.9238,
+          0.9016,
+          0.7852,
+          0.9472,
+          0.9446,
+          0.9435,
+          0.9356,
+          0.896,
+          0.9463
+        ]
+      }
+    }
+  },
+  "corruptions": {
+    "Clean": {
+      "mAP50": 0.4666,
+      "mAP50_95": 0.2984,
+      "uD_ECE": 0.0657,
+      "paq_auroc": 0.5,
+      "paq_auroc_ci": [
+        0.5,
+        0.5
+      ],
+      "n_id_patches": 388,
+      "n_ood_patches": 388,
+      "n_matched_tps": 285,
+      "mean_tp_edge_residual_px": 3.67,
+      "iso90_cov": 0.8737,
+      "mean_pred_sigma": 3.25,
+      "paq_mean_area": 10758.7,
+      "nopaq_cov": 0.8737,
+      "nopaq_sigma": 3.25,
+      "nopaq_mean_area": 10751.5,
+      "v2_cov": 0.8702,
+      "v2_sigma": 4.09,
+      "v2_mean_area": 11289.5
+    },
+    "Motion Blur": {
+      "mAP50": 0.4461,
+      "mAP50_95": 0.2732,
+      "uD_ECE": 0.0735,
+      "paq_auroc": 0.9453,
+      "paq_auroc_ci": [
+        0.9179,
+        0.9667
+      ],
+      "n_id_patches": 388,
+      "n_ood_patches": 458,
+      "n_matched_tps": 302,
+      "mean_tp_edge_residual_px": 4.08,
+      "iso90_cov": 0.8709,
+      "mean_pred_sigma": 3.5,
+      "paq_mean_area": 11663.2,
+      "nopaq_cov": 0.8543,
+      "nopaq_sigma": 3.32,
+      "nopaq_mean_area": 11393.5,
+      "v2_cov": 0.8709,
+      "v2_sigma": 4.13,
+      "v2_mean_area": 11884.3
+    },
+    "Low Dose Dark": {
+      "mAP50": 0.3518,
+      "mAP50_95": 0.2202,
+      "uD_ECE": 0.0809,
+      "paq_auroc": 0.9912,
+      "paq_auroc_ci": [
+        0.9851,
+        0.9962
+      ],
+      "n_id_patches": 388,
+      "n_ood_patches": 289,
+      "n_matched_tps": 230,
+      "mean_tp_edge_residual_px": 3.89,
+      "iso90_cov": 0.913,
+      "mean_pred_sigma": 3.71,
+      "paq_mean_area": 11633.9,
+      "nopaq_cov": 0.8652,
+      "nopaq_sigma": 3.3,
+      "nopaq_mean_area": 11013.3,
+      "v2_cov": 0.8739,
+      "v2_sigma": 4.11,
+      "v2_mean_area": 11484.7
+    },
+    "Overexposure": {
+      "mAP50": 0.3765,
+      "mAP50_95": 0.2214,
+      "uD_ECE": 0.0685,
+      "paq_auroc": 0.9957,
+      "paq_auroc_ci": [
+        0.9901,
+        0.9993
+      ],
+      "n_id_patches": 388,
+      "n_ood_patches": 261,
+      "n_matched_tps": 222,
+      "mean_tp_edge_residual_px": 3.87,
+      "iso90_cov": 0.9459,
+      "mean_pred_sigma": 4.26,
+      "paq_mean_area": 11967.7,
+      "nopaq_cov": 0.8784,
+      "nopaq_sigma": 3.3,
+      "nopaq_mean_area": 10469.6,
+      "v2_cov": 0.8919,
+      "v2_sigma": 4.08,
+      "v2_mean_area": 10899.9
+    },
+    "Quantum JPEG": {
+      "mAP50": 0.199,
+      "mAP50_95": 0.1086,
+      "uD_ECE": 0.0544,
+      "paq_auroc": 0.9786,
+      "paq_auroc_ci": [
+        0.9658,
+        0.9891
+      ],
+      "n_id_patches": 388,
+      "n_ood_patches": 115,
+      "n_matched_tps": 114,
+      "mean_tp_edge_residual_px": 4.61,
+      "iso90_cov": 0.807,
+      "mean_pred_sigma": 3.47,
+      "paq_mean_area": 10113.0,
+      "nopaq_cov": 0.7895,
+      "nopaq_sigma": 3.33,
+      "nopaq_mean_area": 9927.6,
+      "v2_cov": 0.7807,
+      "v2_sigma": 4.15,
+      "v2_mean_area": 10405.1
+    }
+  },
+  "mu_vol_sensitivity": [
+    {
+      "mu_vol": 0.0,
+      "best_epoch": 23,
+      "learned_floor_px": 0.893,
+      "iso90_area": 11210.9,
+      "r100_iso90_area": 11413.4,
+      "spearman_rho": 0.2264,
+      "edge_nll": 2.2518
+    },
+    {
+      "mu_vol": 0.25,
+      "best_epoch": 32,
+      "learned_floor_px": 0.892,
+      "iso90_area": 10971.9,
+      "r100_iso90_area": 11159.5,
+      "spearman_rho": 0.2682,
+      "edge_nll": 2.2352
+    },
+    {
+      "mu_vol": 0.5,
+      "best_epoch": 33,
+      "learned_floor_px": 0.893,
+      "iso90_area": 10771.3,
+      "r100_iso90_area": 11126.4,
+      "spearman_rho": 0.2687,
+      "edge_nll": 2.2359
+    },
+    {
+      "mu_vol": 1.0,
+      "best_epoch": 34,
+      "learned_floor_px": 0.895,
+      "iso90_area": 10758.7,
+      "r100_iso90_area": 11099.9,
+      "spearman_rho": 0.2677,
+      "edge_nll": 2.2405
+    },
+    {
+      "mu_vol": 1.5,
+      "best_epoch": 35,
+      "learned_floor_px": 0.896,
+      "iso90_area": 10767.6,
+      "r100_iso90_area": 11109.3,
+      "spearman_rho": 0.2666,
+      "edge_nll": 2.2479
+    },
+    {
+      "mu_vol": 2.0,
+      "best_epoch": 36,
+      "learned_floor_px": 0.895,
+      "iso90_area": 10757.3,
+      "r100_iso90_area": 11110.5,
+      "spearman_rho": 0.2654,
+      "edge_nll": 2.2584
+    }
+  ],
+  "two_tier_taxonomy": {
+    "fp_conf_threshold": 0.45,
+    "total_test_images": 92,
+    "total_preds_ge_thr": 297,
+    "total_tps_ge_thr": 187,
+    "tier_a_total_fps": 110,
+    "tier_a_fp_per_image": 1.2,
+    "tier_a_fp_rate_of_preds_pct": 37.0,
+    "tier_a_counts": {
+      "Class Confusion": 34,
+      "Localization Shift": 10,
+      "Background FP": 66
+    },
+    "tier_a_shares_pct": {
+      "Class Confusion": 30.9,
+      "Localization Shift": 9.1,
+      "Background FP": 60.0
+    },
+    "tier_a_confusion_pairs": {
+      "Deep Caries->Caries": 18,
+      "Caries->Deep Caries": 10,
+      "Deep Caries->Periapical Lesion": 2,
+      "Caries->Impacted": 1,
+      "Periapical Lesion->Deep Caries": 1,
+      "Periapical Lesion->Caries": 1,
+      "Deep Caries->Impacted": 1
+    },
+    "operational_definitions": {
+      "method": "Automated rule-based classification on sealed test detections",
+      "Class Confusion": "Unmatched pred (p >= 0.45) with max GT IoU >= 0.50 and predicted class != GT class",
+      "Localization Shift": "Unmatched pred (p >= 0.45) with same-class GT 0.10 <= IoU < 0.50",
+      "Background FP": "Unmatched pred (p >= 0.45) with max GT IoU < 0.10 (or empty GT scan)",
+      "Boundary Ambiguity": "Hungarian-matched TP (IoU >= 0.50) violating the nominal 90% conformal enclosure"
+    },
+    "tier_b_total_matched_tps": 285,
+    "tier_b_boundary_violations": 36,
+    "tier_b_boundary_viol_rate_pct": 12.63,
+    "tier_b_mean_viol_edge_residual_px": 6.77,
+    "tier_b_per_class_violations": {
+      "Impacted": {
+        "violations": 9,
+        "total_tps": 74,
+        "rate_pct": 12.16,
+        "mean_edge_residual_px": 4.23,
+        "mean_gt_area_px2": 5409.0
+      },
+      "Caries": {
+        "violations": 19,
+        "total_tps": 166,
+        "rate_pct": 11.45,
+        "mean_edge_residual_px": 3.36,
+        "mean_gt_area_px2": 6933.1
+      },
+      "Periapical Lesion": {
+        "violations": 1,
+        "total_tps": 9,
+        "rate_pct": 11.11,
+        "mean_edge_residual_px": 3.54,
+        "mean_gt_area_px2": 8795.4
+      },
+      "Deep Caries": {
+        "violations": 7,
+        "total_tps": 36,
+        "rate_pct": 19.44,
+        "mean_edge_residual_px": 3.99,
+        "mean_gt_area_px2": 6000.9
+      }
+    }
+  },
+  "anisotropy_audit": {
+    "n_matched_tps": 285,
+    "mean_edge_scale_px": {
+      "L": 2.599,
+      "T": 4.124,
+      "R": 2.6,
+      "B": 3.683
+    },
+    "mean_edge_residual_px": {
+      "L": 2.911,
+      "T": 4.502,
+      "R": 2.976,
+      "B": 4.289
+    },
+    "mean_sx_px": 2.6,
+    "mean_sy_px": 3.903,
+    "mean_rx_px": 2.943,
+    "mean_ry_px": 4.395,
+    "sy_over_sx_ratio": 1.501,
+    "cluster_p_sy_vs_sx": 0.0001999600079984003,
+    "mean_margin_dx_px": 9.61,
+    "mean_margin_dy_px": 14.43,
+    "within_box_max_min_ratio_mean": 2.14,
+    "within_box_max_min_ratio_median": 1.992,
+    "within_box_max_min_ratio_p90": 3.086,
+    "spearman_vh_ratio_vs_true_res_ratio": 0.2087,
+    "p_vh_ratio_vs_true_res_ratio": 0.0003903184124561346,
+    "spearman_vh_ratio_vs_box_aspect_ratio": 0.7135,
+    "p_vh_ratio_vs_box_aspect_ratio": 1.2521608370669794e-45
+  },
+  "per_class_prf_and_confusion": {
+    "conf_threshold": 0.45,
+    "per_class": {
+      "Impacted": {
+        "TP": 69,
+        "FP": 16,
+        "FN": 9,
+        "Precision": 0.8118,
+        "Recall": 0.8846,
+        "F1": 0.8466
+      },
+      "Caries": {
+        "TP": 82,
+        "FP": 73,
+        "FN": 201,
+        "Precision": 0.529,
+        "Recall": 0.2898,
+        "F1": 0.3744
+      },
+      "Periapical Lesion": {
+        "TP": 6,
+        "FP": 4,
+        "FN": 15,
+        "Precision": 0.6,
+        "Recall": 0.2857,
+        "F1": 0.3871
+      },
+      "Deep Caries": {
+        "TP": 30,
+        "FP": 17,
+        "FN": 45,
+        "Precision": 0.6383,
+        "Recall": 0.4,
+        "F1": 0.4918
+      }
+    },
+    "macro_precision": 0.6448,
+    "macro_recall": 0.465,
+    "macro_f1": 0.525,
+    "row_labels": [
+      "Impacted",
+      "Caries",
+      "Periapical Lesion",
+      "Deep Caries",
+      "Background"
+    ],
+    "col_labels": [
+      "Impacted",
+      "Caries",
+      "Periapical Lesion",
+      "Deep Caries",
+      "Missed_FN"
+    ],
+    "confusion_matrix": [
+      [
+        69,
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        1,
+        82,
+        0,
+        10,
+        201
+      ],
+      [
+        0,
+        1,
+        6,
+        1,
+        15
+      ],
+      [
+        1,
+        18,
+        2,
+        30,
+        45
+      ],
+      [
+        14,
+        54,
+        2,
+        6,
+        0
+      ]
+    ]
+  },
+  "delta_map50_ci": {
+    "base_mAP50": 0.4676,
+    "prop_mAP50": 0.4666,
+    "delta_mAP50": -0.001,
+    "ci_low": -0.0043,
+    "ci_high": 0.0059,
+    "n_boot": 300
+  },
+  "train_size_thresholds_px2": [
+    5166.1,
+    7163.7
+  ],
+  "runtime_minutes": 15.53,
+  "figure_generation_log": {
+    "Fig 0/7": "OK: fig_dentex_0_leakage_audit_and_splits.png",
+    "Fig 1/7": "OK: fig_dentex_1_safety_and_calibration.png",
+    "Fig 2/7": "OK: fig_dentex_2_qualitative_panoramic_bands.png",
+    "Fig 3/7": "OK: fig_dentex_3_pareto_and_ablation.png",
+    "Fig 4/7": "OK: fig_dentex_4_radiographic_corruptions.png",
+    "Fig 5/7": "OK: fig_dentex_5_latent_manifold_tsne.png",
+    "Fig 6/7": "OK: fig_dentex_6_mu_sensitivity_and_perclass.png"
+  }
+}
