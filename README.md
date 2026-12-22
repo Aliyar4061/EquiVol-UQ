@@ -39,7 +39,7 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 | **100× Iso-Area (px², Target 90%)** | 26,234.4 (−13.40% Size-Prop; −25.27% Ens.) | 11,099.9 (−6.47% Size-Prop; −22.24% Ens.) |
 | **100× Outer-Box IoU (vs. Unscaled Bonf.)** | 48.17% (1-split paired +8.32 pp, p<0.0002) | 57.92% (1-split paired +7.24 pp, p<0.0002) |
 | **Directional Anisotropy (s̄ᵧ/s̄ₓ vs. True r̄ᵧ/r̄ₓ)** | 1.150 vs. 1.137 (−5.68% vs. Iso., p<0.0002) | 1.501 vs. 1.493 (−10.00% vs. Iso., p<0.0002) |
-| **Size-Tertile Coverage Spread (100×)** | 3.58 pp (2.48× tighter than Legacy v2 8.89 pp) | 1.60 pp (Smallest across Table 7) |
+| **Size-Tertile Coverage Spread (100×)** | 3.58 pp (2.48× tighter than Flat-MLP (11.2K NLL) 8.89 pp) | 1.60 pp (Smallest across Table 7) |
 | **RCPS-EB / RCPS-Hoeff Violation Rate (100×)** | 0.0000 (Shared-Cal & Split-Cal, α_FNR=0.20) | 0.0000 (Shared-Cal & Split-Cal, α_FNR=0.60) |
 | **20% Deferral Drop (Loc. Deficit / Alert FDR)** | +7.8% (Raw +6.0%) / +28.5% | +7.8% (Raw fails −1.8%) / +17.2% |
 | **Single-Pass GPU Latency (Tesla T4) / Extra Params** | 25.45 ms (2.95×–4.16× faster) / 2,213 | 40.83 ms (2.79×–4.69× faster) / 2,211 |
@@ -47,12 +47,12 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 ### Directional Physics & Size-Tertile Fairness
 
 - Reproduces true vertical-to-horizontal residual anisotropy within **0.5%–1.1%** (5.7%–10.0% tighter than identical-capacity isotropic heads, p < 0.0002)
-- Cuts large-lesion coverage disparity **2.48×** versus an 11.2K-parameter flat MLP on Oral RGB (3.58 pp vs. 8.89 pp), reaching a **1.60 pp spread** on DENTEX 2023
+- Cuts large-lesion coverage disparity **2.48×** versus the 11.2K-parameter Flat-MLP (11.2K NLL) baseline on Oral RGB (3.58 pp vs. 8.89 pp), reaching a **1.60 pp spread** on DENTEX 2023
 
 ### Certified Risk Control & Two-Axis Clinical Triage
 
 - Monotone-prefix RCPS-EB and RCPS-Hoeff achieve exact **0.0000 empirical violation rates** across 100× Shared-Cal and Split-Cal Zero-Reuse re-splits
-- Deferring the top 20% most uncertain detections cuts localization deficit by **7.8%** on both modalities (where raw YOLO scores fail on radiographs: −1.8%, worse than random) and lowers alert false-discovery rate (FDR) by **17.2%–28.5%**
+- Deferring the top 20% most uncertain detections reduces localization deficit by **7.8%** on both modalities (where raw YOLO scores fail on radiographs: −1.8%, worse than random) and lowers alert false-discovery rate (FDR) by **17.2%–28.5%**
 
 ### Real Cross-Domain External Validation & 100-Image Hospital Adaptation
 
@@ -69,9 +69,9 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 ## 🚀 Key Features
 
 - ✅ **Frozen Single-Pass Plug-and-Play Wrapper** — Attaches to regulatory-locked YOLO11s or YOLOv8s backbones via non-invasive forward hooks ({P3, P4, P5}, cv2/cv3) with zero duplicate head convolutions and only 2,207 + C extra parameters.
-- ✅ **Edge-Equivariant EquiGatedUQHead + IFT-CVaR Training** — Four-edge weight sharing (2,180 parameters, 5.1× smaller than flat 48-D MLPs) with modality gating across DFL, P₃/P₄ RoI, and edge-aligned geometry streams, trained via exact 42-step Rockafellar–Uryasev bisection and O(N_tr) implicit-function gradients.
+- ✅ **Edge-Equivariant EquiGatedUQHead + IFT-CVaR Training** — Four-edge weight sharing (2,180 parameters, 5.1× smaller than non-equivariant Flat-MLP (11.2K NLL)) with modality gating across DFL, P₃/P₄ RoI, and edge-aligned geometry streams, trained via exact 42-step Rockafellar–Uryasev bisection and O(N_tr) implicit-function gradients (under detached τ_q).
 - ✅ **Label-Free Pre-Backbone PAQ-OOD Gate (<0.3 ms)** — Extracts five spatial no-reference image quality cues ahead of BatchNorm and fits a 20-parameter Ledoit–Wolf ellipse strictly on clean unc_train patches (zero OOD training data).
-- ✅ **Three-Stage Anti-Leakage Auditing** — Exact MD5, 64-bit DCT perceptual hashing (≤ 4), and mean-centered P₅ cosine clustering (≥ 0.95) enforced across all five internal splits and both external cohorts.
+- ✅ **Three-Stage Anti-Leakage Auditing** — Exact MD5, 64-bit DCT perceptual hashing (≤ 4), and mean-centered P₅ cosine clustering (≥ 0.95) enforced across all five internal splits (train, val_select, unc_train, cal, test) and both external cohorts.
 - ✅ **Decoupled Calibration, Safety & Zero-Retrain Multi-α Triage** — Antithetic Laplace Monte Carlo Ê[IoU] (M=64) + convex BFGS L₂-logistic calibration decoupled from PAQ-OOD, paired with CRC, monotone-prefix RCPS, shift-free Mondrian boxes, α ∈ {0.05, 0.10, 0.15, 0.20} sweeps, two-axis deferral, and deterministic Two-Step RAPS.
 - ✅ **Zero-Weight-Update External Adaptation** — Supports 100-image scalar quantile recalibration for rapid cross-scanner hospital deployment without retraining Stage-1 or Stage-2 weights.
 - ✅ **Cluster-Aware Statistical Rigor** — Exact 5,000-flip cluster-paired permutation tests on shared matched TPs, 95% cluster-bootstrap CIs, paired Cohen's d, Benjamini–Hochberg FDR, and dual-backbone 3-seed stability.
@@ -82,15 +82,15 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 
 ### Executable Notebooks (Colab, Kaggle & Jupyter Ready)
 
-> 💡 **Tip:** Click the **Open in Colab** or **Open in Kaggle** badge to launch the notebook directly in the cloud — no local setup required.
+> 💡 **Tip:** Click the **Open in Colab** or **Open in Kaggle** badge below to launch the notebook directly in the cloud — no local setup required.
 
-| Pipeline Stage | Notebook | Colab | Kaggle |
-|---|---|---|---|
-| **Internal — Intraoral RGB** | `Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb) |
-| **Internal — Panoramic X-Ray** | `DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb) |
-| **CP-OD & Clinical Triage** | `EquiVol_OptionB_CPOD_Triage_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionB_CPOD_Triage_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionB_CPOD_Triage_Outputs.ipynb) |
-| **External Validation** | `EquiVol_OptionC_External_Validation_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionC_External_Validation_Outputs.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionC_External_Validation_Outputs.ipynb) |
-| **Publication Figures & Tables** | `Final Code for high quality images and tables.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/Final%20Code%20for%20high%20quality%20images%20and%20tables.ipynb) | [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/Final%20Code%20for%20high%20quality%20images%20and%20tables.ipynb) |
+| Pipeline Stage | Notebook | Quick Launch |
+|---|---|---|
+| **Internal — Intraoral RGB** | `Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb) [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/Oral_RGB_EquiVol_v4_Q1_Outputs.ipynb) |
+| **Internal — Panoramic X-Ray** | `DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb) [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/DENTEX_2023_EquiVol_v4_Q1_Outputs.ipynb) |
+| **CP-OD & Clinical Triage** | `EquiVol_OptionB_CPOD_Triage_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionB_CPOD_Triage_Outputs.ipynb) [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionB_CPOD_Triage_Outputs.ipynb) |
+| **External Validation** | `EquiVol_OptionC_External_Validation_Outputs.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionC_External_Validation_Outputs.ipynb) [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/EquiVol_OptionC_External_Validation_Outputs.ipynb) |
+| **Publication Figures & Tables** | `Final Code for high quality images and tables.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aliyar4061/EquiVol-UQ/blob/main/Final%20Code%20for%20high%20quality%20images%20and%20tables.ipynb) [![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/kernels/welcome?src=https://github.com/Aliyar4061/EquiVol-UQ/blob/main/Final%20Code%20for%20high%20quality%20images%20and%20tables.ipynb) |
 
 <details>
 <summary><b>📋 Detailed Scope & Experiments Covered (click to expand)</b></summary>
@@ -101,7 +101,7 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 | **Internal — Panoramic X-Ray** | 3-stage dedup (705 scans), Stage-1 YOLO11s/YOLOv8s (3 seeds), 6 baselines, 14 ablations, anisotropy, size tertiles, CRC/RCPS/Mondrian, 4 radiographic corruptions, t-SNE, cluster tests |
 | **CP-OD & Clinical Triage** | Zero-retrain post-hoc audit on both modalities: Bonferroni (α/4) vs. Joint L∞, Outer-Box IoU, Interval Score, Recov.@τ, multi-α ∈ {0.05..0.20} sweep, two-axis deferral, Two-Step RAPS |
 | **External Validation** | 3-stage cross-dataset deduplication, zero-shot external evaluation on Singh (N=1,021) and Loki (N=407), real-domain PAQ-OOD shift audit, external deferral, and 100-image scalar recalibration |
-| **Publication Figures & Tables** | Reproduces camera-ready 300-DPI figures (Figure_2–Figure_9, Figs. S1–S10) and formatted LaTeX tables directly from archived JSON outputs |
+| **Publication Figures & Tables** | Reproduces camera-ready 300-DPI figures (Figure_1–Figure_2, Figure_4–Figure_11, and Figs. S1–S10; Fig. 3 is embedded vector TikZ) and formatted LaTeX tables directly from archived JSON outputs |
 
 </details>
 
@@ -121,7 +121,7 @@ Six UQ baselines and 14 controlled ablations are compared via cluster-paired per
 | `option_c_external_results_dentex.json` | Zero-shot external validation (DENTEX 2023 → Loki, N=407), 3-stage provenance counts, PAQ-OOD AUROC, and 100-image recalibration outputs |
 | `paq_ood_gate_params.json` | Fitted label-free 20-parameter Ledoit–Wolf pre-backbone PAQ-OOD gate statistics (μ̂_PAQ, Ω̂_PAQ, τ_PAQ, Δ_PAQ) |
 
-> **Reproducibility Note:** Large binary model checkpoints (.pt) are excluded from the main git tree to respect GitHub file-size limits (and can be regenerated deterministically from the exact split manifests and fixed seeds {42, 102, 202} in the notebooks above). All numerical metrics reported across the 11 main tables, 9 main figures, 21 supplementary tables, and 10 supplementary figures are directly verifiable from the archived JSON files in this repository.
+> **Reproducibility Note:** Large binary model checkpoints (.pt) are excluded from the main git tree to respect GitHub file-size limits and can be regenerated deterministically from the exact split manifests, locked configuration files, and fixed seeds {42, 102, 202} in the notebooks above. All numerical metrics reported across the 11 main tables, 11 main figures, 21 supplementary tables, and 10 supplementary figures are directly verifiable from the archived JSON files in this repository.
 
 ---
 
@@ -131,10 +131,10 @@ All four underlying repositories are public, retrospective, fully de-identified 
 
 | Role | Modality | Retained Images (Clusters) | Instances & Taxonomy | Public Source |
 |---|---|---|---|---|
-| **Internal** | Intraoral RGB | 9,065 (8,597) (14,855 dups purged) | 50,375 boxes · 6 classes: Calculus, Caries, Gingivitis, Hypodontia, Tooth Discoloration, Ulcer | Kaggle (`faizan729`) |
-| **Internal** | Panoramic X-Ray | 705 (705) | 3,529 boxes · 4 classes (13.9:1): Impacted, Caries, Periapical Lesion, Deep Caries | MICCAI 2023 DENTEX |
-| **External** | Intraoral RGB | 1,021 (244 self + 794 cross purged) | 4,084 shared GT · 4 shared classes (Calculus, Caries, Gingivitis, Ulcer) | Kaggle (`singh868`) |
-| **External** | Panoramic X-Ray | 407 (3,077 self + 350 cross purged) | 1,491 shared GT · 3 harmonized classes (Impacted, Caries, Periapical Lesion) | Kaggle (`lokisilvres`) |
+| **Internal** | Intraoral RGB (Oral RGB) | 9,065 (8,597) (14,855 dups purged) | 50,375 boxes · 6 classes: Calculus, Caries, Gingivitis, Hypodontia, Tooth Discoloration, Ulcer | Kaggle (`faizan729`) |
+| **Internal** | Panoramic X-Ray (DENTEX 2023) | 705 (705) | 3,529 boxes · 4 classes (13.9:1): Impacted, Caries, Periapical Lesion, Deep Caries | MICCAI 2023 DENTEX |
+| **External** | Intraoral RGB (Singh) | 1,021 (244 self + 794 cross purged) | 4,084 shared GT · 4 shared classes (Calculus, Caries, Gingivitis, Ulcer) | Kaggle (`singh868`) |
+| **External** | Panoramic X-Ray (Loki) | 407 (3,077 self + 350 cross purged) | 1,491 shared GT · 3 harmonized classes (Impacted, Caries, Periapical Lesion) | Kaggle (`lokisilvres`) |
 
 > **Note:** Internal splits are strictly cluster-disjoint five-way partitions (train / val_select / unc_train / cal / test): Oral RGB 5,005 / 1,015 / 1,015 / 1,015 / 1,015 and DENTEX 2023 381 / 63 / 77 / 92 / 92. None of the four public archives releases patient IDs, DICOM PixelSpacing, histopathology, or sex/gender metadata.
 
@@ -149,7 +149,7 @@ All four underlying repositories are public, retrospective, fully de-identified 
 | **EquiGatedUQHead (4-edge shared)** | DFL (6→12: 96) + RoI (4→12: 68) + Geo (8→12: 124) + Modality Gate (114) + Context Fusion (72→24: 1,752) + Readout (24→1: 25) + Learnable Floor ψ_fl (1) | **2,180** |
 | **PAQ-OOD Gate** (label-free, <0.3 ms) | 5-D Ledoit–Wolf mean μ̂_PAQ (5) + symmetric precision Ω̂_PAQ (15) | **20** |
 | **BFGS Calibrator** (decoupled on cal) | Intercept (1) + 6 continuous covariates (6) + C class offsets (C) | **7 + C** |
-| **Total Overhead** | Oral RGB (C=6): 2,213 · DENTEX 2023 (C=4): 2,211 (5.1× smaller head than 11,186-param flat MLP) | **2,207 + C** |
+| **Total Overhead** | Oral RGB (C=6): 2,213 · DENTEX 2023 (C=4): 2,211 (5.1× smaller head than 11,186-param Flat-MLP) | **2,207 + C** |
 
 ### Dual-Backbone 3-Seed Stability (Seeds {42, 102, 202}, 100× Iso-Area in px²)
 
@@ -164,7 +164,7 @@ All four underlying repositories are public, retrospective, fully de-identified 
 
 ## 🛠 Implementation Details
 
-Both modalities execute the exact same locked EquiVol-UQ (v4.1) architecture and a priori symmetric loss weighting (μ_vol = w_NLL = 1.00), with modality-specific input resolution and boundary-floor ceilings documented below.
+Both modalities execute the exact same locked EquiVol-UQ architecture and a priori symmetric loss weighting (μ_vol = w_NLL = 1.00), with modality-specific input resolution and boundary-floor ceilings documented below.
 
 ### Unified Training, Calibration & Auditing Configuration
 
@@ -174,7 +174,7 @@ Both modalities execute the exact same locked EquiVol-UQ (v4.1) architecture and
 | **Frozen Stage-1 Detectors** | YOLO11s & YOLOv8s (seeds {42, 102, 202}), 100 epochs, patience 25, box=7.5, cls=0.5, dfl=1.5, DFL reg_max=16 (shared) | YOLO11s & YOLOv8s (seeds {42, 102, 202}), 100 epochs, patience 25, box=7.5, cls=0.5, dfl=1.5, DFL reg_max=16 (shared) |
 | **Single-Pass Decoding & CU-VV** | τ_conf=0.05, class-wise NMS τ_NMS=0.55, K_max=100; GPU CU-VV (IoU≥0.50, η=0.35, γ=0.35) (shared) | τ_conf=0.05, class-wise NMS τ_NMS=0.55, K_max=100; GPU CU-VV (IoU≥0.50, η=0.35, γ=0.35) (shared) |
 | **Stage-2 EquiGatedUQHead** | Full-batch AdamW (lr=2.5e-3, cosine to 0.03 lr, wd=2e-3, 0 WD on gates/floor/bias/LN, 180 epochs, 80/20 cluster split of unc_train) (shared) | Full-batch AdamW (lr=2.5e-3, cosine to 0.03 lr, wd=2e-3, 0 WD on gates/floor/bias/LN, 180 epochs, 80/20 cluster split of unc_train) (shared) |
-| **Hybrid IFT-CVaR Objective** | 1:1 prior (μ_vol=1.00, w_NLL=1.00), τ_sm=8.0, 42-step bisection + O(N_tr) IFT, softplus₆ (shared) | 1:1 prior (μ_vol=1.00, w_NLL=1.00), τ_sm=8.0, 42-step bisection + O(N_tr) IFT, softplus₆ (shared) |
+| **Hybrid IFT-CVaR Objective** | 1:1 prior (μ_vol=1.00, w_NLL=1.00), τ_sm=8.0, 42-step bisection + O(N_tr) IFT (detached τ_q), softplus₆ (shared) | 1:1 prior (μ_vol=1.00, w_NLL=1.00), τ_sm=8.0, 42-step bisection + O(N_tr) IFT (detached τ_q), softplus₆ (shared) |
 | **Learnable Boundary Floor σ₀** | σ_max = 5.0 px (ψ_fl,0=−0.5) → learned σ₀ = 1.92 px | σ_max = 3.0 px (ψ_fl,0=−0.8) → learned σ₀ = 0.90 px |
 | **Pre-Backbone PAQ-OOD** | 5-D GPU NR-IQA (<0.3 ms, 4×4 RoIAlign), 20-param Ledoit–Wolf on clean unc_train (pₖ ≥ 0.25), τ_PAQ=Q₀.₉₅, κ=0.35 (shared) | 5-D GPU NR-IQA (<0.3 ms, 4×4 RoIAlign), 20-param Ledoit–Wolf on clean unc_train (pₖ ≥ 0.25), τ_PAQ=Q₀.₉₅, κ=0.35 (shared) |
 | **Decoupled BFGS Calibration** | Antithetic Laplace MC Ê[IoU] (M=64, seed 42) from clean s^ID_k; BFGS L₂-logistic (λ_cont=10⁻³, λ_cls=10⁻²) (shared) | Antithetic Laplace MC Ê[IoU] (M=64, seed 42) from clean s^ID_k; BFGS L₂-logistic (λ_cont=10⁻³, λ_cls=10⁻²) (shared) |
@@ -195,7 +195,7 @@ Both modalities execute the exact same locked EquiVol-UQ (v4.1) architecture and
 
 ### Option 1: Run Directly in Kaggle or Google Colab (Recommended)
 
-1. Click any **Open in Colab** or **Open in Kaggle** badge in the Repository Contents table above — or import the `.ipynb` into Kaggle with a **T4 GPU** accelerator enabled.
+1. Click any **Open in Colab** badge in the Repository Contents table above — or import the `.ipynb` into Kaggle with a **T4 GPU** accelerator enabled.
 2. Install dependencies and clone the repository:
 
 ```bash
@@ -256,5 +256,3 @@ This repository is released under the **MIT License**. All four underlying publi
 <p align="center">
   <b>⭐ If you find this work useful, please consider starring the repository! ⭐</b>
 </p>
-
----
